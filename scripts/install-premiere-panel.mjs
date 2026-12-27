@@ -64,12 +64,19 @@ async function main() {
     console.log(`Installed diagnostic panel: ${destination}`);
   }
   const helper = join(root, 'scripts', 'panel-chat.mjs');
+  const statusHelper = join(root, 'scripts', 'premiere-status.mjs');
+  let connectorDirectory = null;
+  try {
+    const locator = process.platform === 'win32' ? 'where.exe' : '/usr/bin/which';
+    const found = execFileSync(locator, ['premiere-pro-mcp'], { encoding: 'utf8', timeout: 5000 }).trim().split(/\r?\n/)[0];
+    if (found) connectorDirectory = dirname(found);
+  } catch { /* The optional connector can be installed later. */ }
   if (!(await statIfExists(join(root, 'dist', 'ai', 'provider.js')))) {
     console.error('Chat backend is not built. Run npm run build and reinstall the panel.');
     process.exitCode = 1;
   } else {
     await writeFile(join(destination, 'panel-config.js'),
-      `window.VIZPEX_PANEL_CONFIG = ${JSON.stringify({ node: process.execPath, helper })};\n`, { mode: 0o600 });
+      `window.VIZPEX_PANEL_CONFIG = ${JSON.stringify({ node: process.execPath, helper, statusHelper, connectorDirectory })};\n`, { mode: 0o600 });
   }
   if (process.argv.includes('--skip-debug')) {
     console.log('CEP debug setting unchanged (--skip-debug).');

@@ -2,8 +2,9 @@
 
 This CEP panel is a read-only Premiere host-connection diagnostic. It does not
 use a localhost page or a localhost health endpoint. It does **not** implement
-the editor bridge, provide
-editing operations, or export video.
+the editor bridge, provide editing operations, or export video. An optional
+read-only check can invoke a separately installed `premiere-pro-mcp` connector;
+its successful first-run check does not connect Vizpex editing to Premiere.
 
 The panel also provides text-only OpenAI/Anthropic chat. Enter a model ID and
 API key in the panel; sending transmits the conversation to that provider and
