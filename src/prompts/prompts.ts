@@ -71,7 +71,7 @@ export function registerVizpexPrompts(server: McpServer): void {
             '',
             'PHASE B — HYBRID ROUTING PLAN',
             '4. Call vizpex.workflows.refclone.plan {session_id}. Review every routing decision: beats that need motion graphics/captions/subject layering go to Remotion compositions (HookAndCTACard, KineticCaptions, LayeredSubjectScene, SpringCameraRigDemo); cuts, transforms, transitions, audio and captions go to editor patches.',
-            '5. Read vizpex.get_state_snapshot for the current revision, then call vizpex.workflows.refclone.apply_plan {session_id, expected_revision}. This creates the output sequence and returns remotion_render_queue.',
+            '5. Review the plan and source choice with the user. apply_plan places the reference video itself, not selected replacement assets; do not apply unless the user explicitly approves this. After approval read the current revision, then call vizpex.workflows.refclone.apply_plan {session_id, expected_revision, confirm_reference_assembly: true}. Heuristic transitions are off unless separately requested. Remotion compositions are returned as a queue, not automatically rendered or applied.',
             '6. Render every queued Remotion composition (see vizpex://remotion/compositions for commands: cd remotion-studio && node scripts/render.mjs --composition <id> --props <props.json> --out <out.mp4>). If Remotion is unavailable, produce the equivalent beats with editor title/caption/transform tools.',
             '7. Assemble the rendered outputs on the output sequence, set the session output video path (vizpex.workflows.refclone.set_output), and render the full cut (media.export_preset or the Remotion render) to the session output path.',
             '',

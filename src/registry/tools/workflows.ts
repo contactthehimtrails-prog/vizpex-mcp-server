@@ -125,7 +125,7 @@ const workflowTools: ToolDefinition[] = [
 
   tool('vizpex.workflows.refclone.apply_plan', {
     title: 'Reference clone: apply Phase B editor plan',
-    summary: 'Apply the Phase B editor patches atomically with expected_revision: creates the output sequence, cuts clips on reference shot boundaries, adds transforms/transitions, hook/body/CTA markers and captions. Returns the Remotion render queue for the remaining compositions.',
+    summary: 'After explicit review, assemble the reference video itself on an editor timeline. Suggested transitions are optional; Remotion assets are returned as a render queue, not automatically rendered or applied.',
     side_effect: 'project',
     category: 'workflows.refclone',
     tags: ['workflow', 'reference clone', 'refclone', 'phase b', 'apply', 'patches', 'timeline', 'remotion'],
@@ -134,9 +134,11 @@ const workflowTools: ToolDefinition[] = [
         session_id: SESSION_ID,
         sequence_id: s.str('Optional existing EMPTY sequence to build into (defaults to creating a new sequence for the session).'),
         name: s.str('Name for the created output sequence.'),
+        confirm_reference_assembly: s.bool('Explicitly confirm that you reviewed the plan and want the reference video itself placed on the timeline. This does not select replacement assets or apply Remotion renders.'),
+        include_suggested_transitions: s.bool('Opt in to heuristic transition suggestions from the reviewed plan. Default false.', { default: false }),
         expected_revision: EXPECTED_REVISION,
       },
-      ['session_id', 'expected_revision'],
+      ['session_id', 'expected_revision', 'confirm_reference_assembly'],
     ),
     handler: async (args, ctx) => {
       const expectedRevision = ctx.expectedRevision;
@@ -146,6 +148,8 @@ const workflowTools: ToolDefinition[] = [
         expectedRevision,
         idempotencyKey: ctx.idempotencyKey,
         source: ctx.toolName,
+        confirmReferenceAssembly: args.confirm_reference_assembly === true,
+        includeSuggestedTransitions: args.include_suggested_transitions === true,
         ...(args.sequence_id ? { sequenceId: args.sequence_id } : {}),
         ...(args.name ? { name: args.name } : {}),
       });

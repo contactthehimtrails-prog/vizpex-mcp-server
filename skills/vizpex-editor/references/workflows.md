@@ -11,7 +11,7 @@ Workflow id: `reference-clone-master`, version 2. Sessions persist under `<VIZPE
 | 1 | `vizpex.workflows.refclone.start` | `reference_path`, `goal`, `name?`, `preset?`, `output_video_path?` | `session_id`, `session`, `next` |
 | 2 | `vizpex.workflows.refclone.analyze` | `session_id`, `deep=true`, `transcribe?`, `model?`, `scene_threshold?`, `palette_samples?` | `phase_a` (shots, cuts, palette, loudness, beats, transcript, recommendations) |
 | 3 | `vizpex.workflows.refclone.plan` | `session_id` | `plan.counts`, editor `items`, `remotion_render_queue` |
-| 4 | `vizpex.workflows.refclone.apply_plan` | `session_id`, `expected_revision`, `name?`, `sequence_id?` | `sequence_id`, `revision`, `applied`, `operations`, `remotion_render_queue`, `next` |
+| 4 | `vizpex.workflows.refclone.apply_plan` | `session_id`, `expected_revision`, `confirm_reference_assembly: true` after user approval; `name?`, `sequence_id?`, `include_suggested_transitions?` | `sequence_id`, `revision`, `applied`, `operations`, `remotion_render_queue`, `next` |
 | 5 | `vizpex.workflows.refclone.set_output` | `session_id`, `output_video_path` | registers the assembled output cut |
 | 6 | `vizpex.workflows.refclone.diff_pass` × 3 | `session_id`, `output_video`, `timestamps_sec?` (exactly 6), `notes?` | `pass` result, `visual_diff.jpg` paths, metrics, `next` |
 | 7 | `vizpex.workflows.export_for_preset` | `input_path`, `output_path`, `preset`, `crf?`, `loudnorm?` | export + verification |

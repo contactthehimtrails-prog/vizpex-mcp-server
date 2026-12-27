@@ -323,7 +323,7 @@ export function registerVizpexResources(server: McpServer, gateway: VizpexGatewa
         phase: 'B',
         name: 'Hybrid routing plan and apply',
         tools: ['vizpex.workflows.refclone.plan', 'vizpex.workflows.refclone.apply_plan'],
-        outputs: ['per-beat routing decisions: Remotion composition (HookAndCTACard, KineticCaptions, LayeredSubjectScene, SpringCameraRigDemo) vs editor patches', 'atomic editor patch application with expected_revision', 'Remotion render queue with props and output paths'],
+        outputs: ['per-beat routing suggestions: Remotion compositions vs editor patches', 'reference-source assembly only after explicit confirmation and with expected_revision; suggested transitions default off', 'Remotion render queue with props and output paths, not automatically rendered or placed'],
       },
       {
         phase: 'C',

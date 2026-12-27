@@ -16,6 +16,9 @@ function buildInstructions(gateway: VizpexGateway): string {
   return [
     '@vizpex/mcp-server — local-first video editing MCP server for the Vizpex editor.',
     `This server exposes exactly 5 always-on tools: ${ALWAYS_ON_TOOL_NAMES.join(', ')}. All ${counts.searchable} domain tools (project, sequence, track, clip, keyframe, transition, audio, captions, media, assets, presets, workflows, …) are discovered with vizpex.search_tools and executed through vizpex.invoke_tool.`,
+    ...(gateway.adapter.kind === 'local'
+      ? ['WARNING: The active adapter is a simulated local project. No call to this server edits Premiere Pro. Do not claim otherwise; a verified real editor bridge is required.']
+      : ['A configured bridge must be independently verified before claiming an edit reached a specific editor.']),
     '',
     'STANDARD LOOP',
     '1. vizpex.verify_connection — confirm the editor adapter, FFmpeg/ffprobe and Python stack are available.',
@@ -44,7 +47,7 @@ function buildInstructions(gateway: VizpexGateway): string {
     '',
     'REFERENCE-CLONE-MASTER v2 (mandatory when asked to clone/recreate a reference video)',
     '- Phase A: vizpex.workflows.refclone.start → vizpex.workflows.refclone.analyze (deep reference analysis: shots, cuts, palette, loudness, beats; transcribe: true is opt-in).',
-    '- Phase B: vizpex.workflows.refclone.plan → vizpex.workflows.refclone.apply_plan (hybrid routing: Remotion compositions for motion graphics/kinetic captions/subject layering vs editor patches for cuts, transforms, colour, audio).',
+    '- Phase B: vizpex.workflows.refclone.plan returns suggestions. Review source and plan with the user: apply_plan places the reference itself and requires explicit confirm_reference_assembly. Heuristic transitions default off. Remotion items are a render queue, not automatically rendered or applied.',
     '- Phase C: render the output, then 3 passes of vizpex.workflows.refclone.diff_pass. Each pass writes visual_diff.jpg with LEFT = reference and RIGHT = output at 6 timestamps plus SSIM/colour/luminance metrics. Inspect it and fix the biggest deviations between passes. Do not stop before 3 recorded passes.',
     '- Use the guided prompt "reference-clone-master" for the full step-by-step playbook.',
     '',

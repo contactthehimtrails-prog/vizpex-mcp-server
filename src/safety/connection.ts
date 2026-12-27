@@ -103,7 +103,7 @@ export async function verifyConnection(
     warnings.push(`${extras.recovery.pending_count} recovery record(s) are awaiting acknowledgement. Project mutations are blocked until the operator acknowledges them.`);
     next.push('Read vizpex://project/state, inspect the host, then call vizpex.recovery.acknowledge with the recovery token.');
   }
-  if (!graphResult.ok) {
+  if (!graphResult.ok || simulated) {
     next.push('Check VIZPEX_ADAPTER and (for bridge mode) that the local editor bridge is running.');
   } else {
     next.push('Call vizpex.get_state_snapshot to read the active sequence and revision.');
@@ -112,7 +112,7 @@ export async function verifyConnection(
 
   const graph = graphResult.ok ? graphResult.graph : null;
   return {
-    ok: editorOk,
+    ok: editorOk && !simulated,
     ready: editorOk && ffmpeg.ok && !simulated,
     server: {
       name: '@vizpex/mcp-server',
@@ -122,7 +122,7 @@ export async function verifyConnection(
       always_on_tools: [...ALWAYS_ON_TOOL_NAMES],
     },
     editor: {
-      connected: editorOk,
+      connected: editorOk && !simulated,
       simulated,
       backend: health.backend ?? config.adapter,
       project_id: graph?.project_id ?? null,

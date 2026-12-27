@@ -92,7 +92,7 @@ The response includes `phase_a` (`duration_sec`, `width`, `height`, `fps`, `shot
 **Editor route (`items` with `route: "editor"`)** — turned into adapter patches on apply:
 
 - one `clip.add` per reference shot, placed on the reference timeline (so cuts, trims and grading stay deterministic and reversible);
-- one `transition.apply` per detected cut: `zoomin` (0.3 s) when either neighbouring shot is shorter than 1.2 s, otherwise `fade`;
+- a heuristic transition suggestion per detected cut: `zoomin` (0.3 s) when either neighbouring shot is shorter than 1.2 s, otherwise `fade`; suggestions are not applied unless explicitly selected;
 - (on apply) `marker.add` for the hook/body/CTA beat ranges and `caption.replace` with the transcript cues when a transcript is available.
 
 **Remotion route (`route: "remotion"` + `remotion_render_queue`)** — procedural motion graphics rendered locally:
@@ -104,16 +104,16 @@ The response includes `phase_a` (`duration_sec`, `width`, `height`, `fps`, `shot
 | `remotion_layered_subject` | `LayeredSubjectScene` | first 4 palette hexes, `title`, `caption: "Hybrid route · Remotion layer"`, stage fps/size, duration | `layered_subject.mov` |
 | `remotion_cta_card` | `HookAndCTACard` (`variant: "cta"`) | `headline: "FOLLOW FOR MORE"`, `subline: "@vizpex"`, palette colors, stage fps/size, duration | `cta_card.mov` |
 
-Apply the editor plan atomically:
+Review the source and plan with the user. Only after explicit approval to use the reference itself as timeline media, apply the editor plan:
 
 ```json
 {
   "tool": "vizpex.workflows.refclone.apply_plan",
-  "arguments": { "session_id": "rc_…", "name": "teaser-clone cut", "expected_revision": 7 }
+  "arguments": { "session_id": "rc_…", "name": "teaser-clone cut", "expected_revision": 7, "confirm_reference_assembly": true }
 }
 ```
 
-- Requires `expected_revision`; applies `sequence.create` (unless an **empty** `sequence_id` is supplied; a non-empty target fails with `TARGET_SEQUENCE_NOT_EMPTY`), all editor patches in one batch, then verifies the target sequence exists.
+- Requires `expected_revision` and explicit `confirm_reference_assembly`; places the reference itself, not replacement assets. Suggested transitions are off unless `include_suggested_transitions: true`. The adapter receives a batch and the target and source clips are read back; host atomicity depends on the adapter.
 - Returns `sequence_id`, `revision`, `applied`, `operations`, `patches`, `remotion_render_queue` and `next`.
 - Render each queue item with the Remotion studio (`remotion-studio/scripts/render.mjs --composition <id> --props <file> --output <file>`), then composite the rendered overlays with the editor sequence (import the renders as clips on a top track or export the base timeline and overlay with FFmpeg) into one output video file.
 
@@ -181,7 +181,7 @@ The export helper scales/pads to the preset, converts fps, encodes H.264/AAC (or
 | `vizpex.workflows.refclone.start` | filesystem | Create a session. |
 | `vizpex.workflows.refclone.analyze` | filesystem | Phase A deep analysis (optional transcript). |
 | `vizpex.workflows.refclone.plan` | filesystem | Phase B routing plan. |
-| `vizpex.workflows.refclone.apply_plan` | project | Apply editor patches atomically (`expected_revision`). |
+| `vizpex.workflows.refclone.apply_plan` | project | After explicit review and confirmation, apply reference-source patches (`expected_revision`); transitions are opt-in. |
 | `vizpex.workflows.refclone.set_output` | filesystem | Register the rendered output path. |
 | `vizpex.workflows.refclone.diff_pass` | filesystem | Record one Phase C pass (max 3). |
 | `vizpex.workflows.refclone.status` | none | Summary, latest diff sheet, next tool. |

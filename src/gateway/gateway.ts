@@ -407,6 +407,10 @@ export class VizpexGateway {
 
     // Mandatory post-edit readback for every project mutation.
     if (tool.side_effect === 'project') {
+      if (this.adapter.kind === 'local') {
+        outcome.execution_target = 'simulated-project';
+        outcome.execution_warning = 'This edit changed only the local simulated project; no Premiere timeline was edited.';
+      }
       try {
         const graph = await this.adapter.getProjectGraph();
         const active = graph.sequences.find((seq) => seq.id === graph.active_sequence_id) ?? null;
@@ -416,6 +420,7 @@ export class VizpexGateway {
         if (active) for (const track of active.tracks) clipCount += track.clips.length;
         const readback = {
           verified,
+          scope: this.adapter.kind === 'local' ? 'simulated-project' : 'configured-adapter',
           revision: graph.revision,
           reported_revision: reportedRevision,
           project_id: graph.project_id,
@@ -486,7 +491,7 @@ export class VizpexGateway {
   async getStateSnapshot(options: { includeGraph?: boolean } = {}): Promise<ToolResult> {
     try {
       const [graph, recoveryStatus, counts] = await Promise.all([this.adapter.getProjectGraph(), this.recovery.status(), Promise.resolve(this.registry.counts())]);
-      return buildStateSnapshot(graph, {
+      const snapshot = buildStateSnapshot(graph, {
         recovery: recoveryStatus,
         profile: this.configuredProfile,
         defaultPreset: this.config.defaultPreset,
@@ -497,7 +502,12 @@ export class VizpexGateway {
           by_profile: { ...counts.by_profile },
           domains: Object.keys(counts.by_domain).length,
         },
-      }) as unknown as ToolResult;
+      });
+      return {
+        ...snapshot,
+        execution_target: this.adapter.kind === 'local' ? 'simulated-project' : 'configured-adapter',
+        ...(this.adapter.kind === 'local' ? { execution_warning: 'This snapshot is a simulated project, not the Premiere timeline.' } : {}),
+      } as unknown as ToolResult;
     } catch (error) {
       return errorResult(error);
     }

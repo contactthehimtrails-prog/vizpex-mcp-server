@@ -12,7 +12,7 @@ import type { FFmpegRunner, LoudnessAnalysis } from '../media/ffmpeg-runner.js';
 import type { MediaProbe } from '../media/ffprobe.js';
 import { runProcess, runProcessBuffer } from '../media/process.js';
 import { pathExists, readJsonFile, writeJsonAtomic } from '../util/fs.js';
-import { VizpexError } from '../util/result.js';
+import { UncertainOutcomeError, VizpexError } from '../util/result.js';
 
 export const REFCLONE_WORKFLOW_ID = 'reference-clone-master';
 export const REFCLONE_WORKFLOW_VERSION = 2;
@@ -525,7 +525,7 @@ export function describeNextStep(session: RefCloneSession): { next_tool: string 
   if (!session.phase_b.applied) {
     return {
       next_tool: 'vizpex.workflows.refclone.apply_plan',
-      instruction: 'Phase B apply: invoke vizpex.workflows.refclone.apply_plan with expected_revision to patch the editor timeline, then render the queued Remotion compositions.',
+      instruction: 'Review the Phase B plan and source choice with the user. Only after explicit approval to place the reference itself, call vizpex.workflows.refclone.apply_plan with confirm_reference_assembly and expected_revision. Suggested transitions require separate opt-in; Remotion renders remain queued.',
     };
   }
   const passes = session.phase_c.passes.length;
@@ -567,6 +567,10 @@ export interface ApplyPlanOptions {
   source?: string;
   sequenceId?: string;
   name?: string;
+  /** Confirms the operator reviewed the plan and explicitly wants the reference itself placed on the timeline. */
+  confirmReferenceAssembly?: boolean;
+  /** Optional heuristically suggested transitions; not applied unless explicitly selected. */
+  includeSuggestedTransitions?: boolean;
 }
 
 export interface ApplyPlanResult {
@@ -954,6 +958,31 @@ export class RefCloneManager {
     const plan = session.phase_b;
     if (!analysis) throw new VizpexError('PHASE_A_REQUIRED', 'Run vizpex.workflows.refclone.analyze first.');
     if (!plan) throw new VizpexError('PHASE_B_NOT_PLANNED', 'Call vizpex.workflows.refclone.plan before apply_plan.');
+    if (options.confirmReferenceAssembly !== true) {
+      throw new VizpexError(
+        'REFERENCE_ASSEMBLY_CONFIRMATION_REQUIRED',
+        'Review the Phase B plan first. This operation places the reference video itself on the timeline, not a separately sourced asset library. Explicitly confirm reference assembly before applying.',
+      );
+    }
+    if (!(await pathExists(analysis.reference_path))) {
+      throw new VizpexError('REFERENCE_NOT_FOUND', 'The reviewed reference file is no longer available. Re-check the source before applying.');
+    }
+    const reviewedShots = plan.items.filter((item) => item.block === 'shot').sort((a, b) => a.start_sec - b.start_sec);
+    if (reviewedShots.length === 0 || !Number.isFinite(analysis.duration_sec) || analysis.duration_sec <= 0) {
+      throw new VizpexError('REFCLONE_PLAN_INVALID', 'The reviewed plan has no valid source shots or source duration.');
+    }
+    const shotIds = new Set<number>();
+    let previousEnd = 0;
+    for (const shot of reviewedShots) {
+      if (!Number.isInteger(shot.shot_index) || (shot.shot_index ?? 0) < 1 || shotIds.has(shot.shot_index!) ||
+          !Number.isFinite(shot.start_sec) || !Number.isFinite(shot.end_sec) ||
+          shot.start_sec < previousEnd - 1e-6 || shot.end_sec <= shot.start_sec ||
+          shot.end_sec > analysis.duration_sec + 1e-6) {
+        throw new VizpexError('REFCLONE_PLAN_INVALID', 'A reviewed shot has an invalid, overlapping, duplicate, or out-of-bounds source range.');
+      }
+      shotIds.add(shot.shot_index!);
+      previousEnd = shot.end_sec;
+    }
     const keyHash = hashKey(options.idempotencyKey);
     if (plan.applied && plan.applied_idempotency_key_hash !== keyHash) {
       throw new VizpexError('PLAN_ALREADY_APPLIED', `The Phase B plan was already applied at revision ${plan.applied_revision ?? 'unknown'} (sequence ${plan.target_sequence_id ?? 'unknown'}). Continue with Phase C diff passes or start a new session.`, {
@@ -986,7 +1015,7 @@ export class RefCloneManager {
       });
     }
 
-    const shots = plan.items.filter((item) => item.block === 'shot').sort((a, b) => a.start_sec - b.start_sec);
+    const shots = reviewedShots;
     const clipIdByShot = new Map<number, string>();
     for (const item of shots) {
       const shotIndex = item.shot_index ?? 0;
@@ -1011,7 +1040,10 @@ export class RefCloneManager {
       });
     }
 
-    for (const item of plan.items.filter((entry) => entry.block === 'transition').sort((a, b) => a.start_sec - b.start_sec)) {
+    const suggestedTransitions = options.includeSuggestedTransitions === true
+      ? plan.items.filter((entry) => entry.block === 'transition').sort((a, b) => a.start_sec - b.start_sec)
+      : [];
+    for (const item of suggestedTransitions) {
       const shotIndex = item.shot_index ?? 0;
       const fromClip = clipIdByShot.get(shotIndex - 1);
       const toClip = clipIdByShot.get(shotIndex);
@@ -1067,19 +1099,44 @@ export class RefCloneManager {
       idempotencyKey: options.idempotencyKey,
       source: options.source ?? 'vizpex.workflows.refclone.apply_plan',
     });
-    const after = await options.adapter.getProjectGraph();
-    const target =
-      after.sequences.find((seq) => seq.id === options.sequenceId) ??
-      after.sequences.find((seq) => seq.id === sequenceId) ??
-      after.sequences.find((seq) => seq.id === after.active_sequence_id);
-    if (!target) throw new VizpexError('SEQUENCE_NOT_FOUND', 'The applied plan did not produce a target sequence in the project graph.');
+    let after: ProjectGraph;
+    try {
+      after = await options.adapter.getProjectGraph();
+    } catch {
+      throw new UncertainOutcomeError('Reference assembly may have been applied, but project readback failed. Inspect the editor before acknowledging recovery.', { sequence_id: sequenceId });
+    }
+    const target = after.sequences.find((seq) => seq.id === sequenceId);
+    if (!target || after.revision !== applied.revision) {
+      throw new UncertainOutcomeError('Reference assembly was dispatched, but the expected target or revision could not be verified. Inspect the editor before acknowledging recovery.', {
+        sequence_id: sequenceId,
+        reported_revision: applied.revision,
+        readback_revision: after.revision,
+      });
+    }
+    const observedClips = target.tracks.flatMap((track) => track.clips);
+    const expectedClips = patches.filter((patch): patch is Extract<EditorPatch, { op: 'clip.add' }> => patch.op === 'clip.add');
+    const clipsMatch = expectedClips.every(({ clip }) => observedClips.some((observed) =>
+      observed.id === clip.id &&
+      observed.media_path === clip.media_path &&
+      Math.abs(observed.start_sec - clip.start_sec) < 1e-6 &&
+      Math.abs(observed.end_sec - clip.end_sec) < 1e-6 &&
+      Math.abs(observed.source_in_sec - (clip.source_in_sec ?? 0)) < 1e-6 &&
+      Math.abs(observed.source_out_sec - (clip.source_out_sec ?? 0)) < 1e-6,
+    ));
+    if (!clipsMatch) {
+      throw new UncertainOutcomeError('Reference assembly was dispatched, but one or more source clips or ranges did not match readback. Inspect the editor before acknowledging recovery.', { sequence_id: sequenceId });
+    }
     plan.applied = true;
     plan.applied_at = this.iso();
     plan.applied_revision = applied.revision;
     plan.applied_idempotency_key_hash = keyHash;
     plan.target_sequence_id = target.id;
     session.phase = 'C';
-    await this.save(session);
+    try {
+      await this.save(session);
+    } catch {
+      throw new UncertainOutcomeError('Reference assembly was applied, but the workflow session could not be persisted. Inspect the editor before acknowledging recovery.', { sequence_id: sequenceId, revision: applied.revision });
+    }
     return {
       session,
       sequence_id: target.id,

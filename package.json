@@ -97,12 +97,12 @@
     "@types/express": "^5.0.6",
     "@types/node": "^20.19.43",
     "@types/ws": "^8.18.2",
-    "adm-zip": "^0.5.16",
+    "adm-zip": "^0.6.1",
     "eslint": "^9.39.5",
     "tsx": "^4.23.16",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.77.0",
-    "vitest": "^3.2.4",
+    "vitest": "^4.1.12",
     "yaml": "^2.9.1"
   }
 }

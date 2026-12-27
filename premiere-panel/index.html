@@ -20,6 +20,7 @@
     label { display: block; color: #aaaab6; margin: 10px 0 4px; }
     input, select, textarea { width: 100%; color: #f5f5f7; background: #1c1c22; border: 1px solid #40404a; border-radius: 5px; padding: 8px; font: inherit; }
     textarea { min-height: 80px; resize: vertical; }
+    progress { width: 100%; }
     #ai-transcript { max-height: 240px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
   </style>
 </head>
@@ -49,7 +50,11 @@
     <label for="ai-prompt">Message</label>
     <textarea id="ai-prompt"></textarea>
     <button id="ai-send" type="button">Send to provider</button>
+    <label for="ai-progress">Request progress (indeterminate while waiting)</label>
+    <progress id="ai-progress" max="100" value="0"></progress>
     <p id="ai-status" aria-live="polite"></p>
+    <h2>Activity</h2>
+    <ol id="activity-timeline" aria-live="polite"></ol>
   </section>
   <script src="./panel-config.js"></script>
   <script src="./panel.js"></script>

@@ -349,6 +349,14 @@ def ingest(
                 source_path = Path(dirpath) / filename
                 ext = source_path.suffix.lower().lstrip(".")
                 rel_path = source_path.relative_to(root_path).as_posix()
+                try:
+                    if source_path.is_symlink():
+                        skipped.append({"rel_path": rel_path, "reason": "symbolic links are not ingested"})
+                        continue
+                    source_path.resolve().relative_to(root_path.resolve())
+                except (OSError, ValueError, RuntimeError):
+                    skipped.append({"rel_path": rel_path, "reason": "file resolves outside the asset root"})
+                    continue
                 if ext not in allowed_exts:
                     skipped.append({"rel_path": rel_path, "reason": f"extension .{ext} is not valid for kind {kind}"})
                     continue

@@ -202,7 +202,7 @@ describe('tool registry', () => {
     const refStart = registry.get('vizpex.workflows.refclone.start')!.input_schema;
     expect(refStart.required).toContain('reference_path');
     const refApply = registry.get('vizpex.workflows.refclone.apply_plan')!.input_schema;
-    expect(refApply.required).toEqual(expect.arrayContaining(['session_id', 'expected_revision']));
+    expect(refApply.required).toEqual(expect.arrayContaining(['session_id', 'expected_revision', 'confirm_reference_assembly']));
   });
 
   it('rejects duplicate and malformed tool registrations', () => {

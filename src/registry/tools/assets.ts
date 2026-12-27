@@ -1,5 +1,7 @@
-import { readdir } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { createReadStream } from 'node:fs';
+import { readdir, realpath, stat } from 'node:fs/promises';
+import { isAbsolute, join, relative, resolve } from 'node:path';
 import type { PropertyValue } from '../../adapter/types.js';
 import { ASSET_LEAF_FOLDERS, ASSET_TOP_FOLDERS, FOLDER_LABELS, type AssetCatalogEntry } from '../../assets/schema.js';
 import { AssetLibrary, checkLeafLayout } from '../../assets/manifest.js';
@@ -10,6 +12,34 @@ import { obj, s } from '../json-schema.js';
 import type { ToolContext, ToolDefinition } from '../types.js';
 import { applyAndReadback, appliedResponse, sequenceById } from '../tool-helpers.js';
 import { VizpexError } from '../../util/result.js';
+
+/** Resolve a currently existing asset without allowing a symlink to escape the library. */
+async function existingAssetPath(root: string, relPath: string, expectedBytes: number, expectedHash: string): Promise<string> {
+  let realRoot: string;
+  let realFile: string;
+  try {
+    realRoot = await realpath(root);
+    realFile = await realpath(join(root, relPath));
+  } catch {
+    throw new VizpexError('ASSET_FILE_MISSING', 'The indexed asset file is missing or unreadable. Re-ingest the asset library.');
+  }
+  const inside = relative(realRoot, realFile);
+  if (!inside || inside === '..' || inside.startsWith(`..${process.platform === 'win32' ? '\\' : '/'}`) || isAbsolute(inside)) {
+    throw new VizpexError('ASSET_PATH_OUTSIDE_LIBRARY', 'The indexed asset resolves outside the asset library.');
+  }
+  const info = await stat(realFile);
+  if (!info.isFile()) throw new VizpexError('ASSET_FILE_MISSING', 'The indexed asset is not a regular file.');
+  if (info.size !== expectedBytes) throw new VizpexError('ASSET_CHANGED', 'The indexed asset changed since ingest. Re-ingest before placing it.');
+  if (info.size > 1024 * 1024 * 1024) throw new VizpexError('ASSET_TOO_LARGE', 'The asset exceeds the 1 GiB verification limit.');
+  const hash = createHash('sha256');
+  try {
+    for await (const chunk of createReadStream(realFile)) hash.update(chunk as Buffer);
+  } catch {
+    throw new VizpexError('ASSET_FILE_MISSING', 'The indexed asset could not be read. Re-ingest the asset library.');
+  }
+  if (hash.digest('hex') !== expectedHash) throw new VizpexError('ASSET_CHANGED', 'The indexed asset changed since ingest. Re-ingest before placing it.');
+  return realFile;
+}
 
 const EXPECTED_REVISION = s.int('Current project revision (from vizpex.get_state_snapshot). Mutations fail with REVISION_CONFLICT if the project moved.', { min: 1 });
 const ASSET_KINDS = ['broll', 'sfx', 'music', 'mogrt', 'overlay', 'lut', 'graphic', 'texture', 'font', 'alpha_vfx', 'fx_template', 'cache'] as const;
@@ -410,8 +440,9 @@ const assetsTools: ToolDefinition[] = [
         limit: args.limit ?? 8,
       });
       const hits = result.hits.map((hit) => {
-        const duration = hit.entry.duration_sec ?? 2;
-        const peakOffset = hit.entry.audio?.peak_offset_sec ?? duration / 2;
+        // Peak-alignment search returns only entries with measured, valid data.
+        const duration = hit.entry.duration_sec as number;
+        const peakOffset = hit.entry.audio!.peak_offset_sec as number;
         return {
           id: hit.entry.id,
           title: hit.entry.title,
@@ -483,8 +514,15 @@ const assetsTools: ToolDefinition[] = [
       const entry = library.getEntry(args.sfx_id);
       if (!entry) throw new VizpexError('ASSET_NOT_FOUND', `No manifest entry matches "${args.sfx_id}". Run vizpex.assets.ingest or vizpex.assets.search first.`);
       if (entry.kind !== 'sfx' && entry.kind !== 'music') throw new VizpexError('INVALID_ASSET_KIND', `Asset "${entry.id}" is a ${entry.kind} asset; aligned placement needs sfx or music.`);
-      const duration = entry.duration_sec && entry.duration_sec > 0.05 ? entry.duration_sec : 2;
-      const peakOffset = entry.audio?.peak_offset_sec ?? duration / 2;
+      if (entry.duration_sec === null || !Number.isFinite(entry.duration_sec) || entry.duration_sec <= 0.05) {
+        throw new VizpexError('ASSET_DURATION_UNKNOWN', 'The indexed SFX duration is unavailable. Re-ingest with ffprobe enabled before placing it.');
+      }
+      const duration = entry.duration_sec;
+      const peakOffset = entry.audio?.peak_offset_sec;
+      if (peakOffset === null || peakOffset === undefined || !Number.isFinite(peakOffset) || peakOffset < 0 || peakOffset > duration) {
+        throw new VizpexError('ASSET_PEAK_UNKNOWN', 'A valid measured SFX peak is unavailable. Re-ingest with peak detection enabled before aligning it.');
+      }
+      const assetPath = await existingAssetPath(library.assetRoot, entry.rel_path, entry.bytes, entry.sha256);
       const placement = resolveSfxPlacement(peakOffset, args.target_sec, duration);
       const properties: Record<string, PropertyValue> = {
         volume_db: args.volume_db ?? 0,
@@ -500,7 +538,7 @@ const assetsTools: ToolDefinition[] = [
           ...(args.track_id ? { track_id: args.track_id } : {}),
           clip: {
             name: clipName.slice(0, 120),
-            media_path: join(library.assetRoot, entry.rel_path),
+            media_path: assetPath,
             media_kind: 'audio',
             start_sec: placement.start_sec,
             end_sec: placement.end_sec,

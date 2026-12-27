@@ -255,6 +255,7 @@ describe('VizpexGateway — revision guard and readback', () => {
     const { gateway, adapter } = await testGateway();
     const created = await gateway.invokeTool({ tool: 'vizpex.sequence.create', arguments: { name: 'Second', expected_revision: 1 } });
     expect(created).toMatchObject({ ok: true, revision: 2, applied: 1, operations: ['sequence.create'] });
+    expect(created).toMatchObject({ execution_target: 'simulated-project', execution_warning: expect.stringContaining('no Premiere timeline') });
     expect(created.sequence_id).toBeDefined();
     expect(created.post_edit_readback).toMatchObject({
       verified: true,
@@ -311,6 +312,7 @@ describe('VizpexGateway — revision guard and readback', () => {
     expect(cues).toMatchObject({ ok: true, revision: 5, post_edit_readback: { caption_cue_count: 2, verified: true } });
 
     const snapshot = await gateway.getStateSnapshot();
+    expect(snapshot).toMatchObject({ execution_target: 'simulated-project', execution_warning: expect.stringContaining('not the Premiere timeline') });
     expect(snapshot).toMatchObject({
       ok: true,
       project: { id: expect.stringMatching(/^prj_/), revision: 5, active_sequence_id: seqId },
@@ -772,12 +774,12 @@ describe('VizpexGateway — uncertain outcomes and recovery', () => {
     expect(stored.graph.sequences.map((s: any) => s.name)).toEqual(['Sequence 01', 'Persisted']);
 
     const verify = await gateway.verifyConnection();
-    expect(verify.ok).toBe(true);
+    expect(verify.ok).toBe(false);
     expect(verify.ready).toBe(false);
     expect(verify.editor.simulated).toBe(true);
     expect(verify.warnings.join(' ')).toContain('not a connection to Premiere Pro');
     expect(verify.server).toMatchObject({ name: '@vizpex/mcp-server', profile: 'editor', adapter: 'local' });
-    expect(verify.editor).toMatchObject({ connected: true, backend: `local-file:${join(dir, 'project.json')}`, revision: 2 });
+    expect(verify.editor).toMatchObject({ connected: false, simulated: true, backend: `local-file:${join(dir, 'project.json')}`, revision: 2 });
     expect(verify.always_on_tools).toBeUndefined();
     expect(Array.isArray(verify.warnings)).toBe(true);
     expect(verify.recovery).toEqual({ blocked: false, pending_count: 0 });
@@ -855,10 +857,10 @@ describe('MCP server over in-memory transport', () => {
     const { client } = await connectClient(gateway);
 
     const verify = await client.callTool({ name: 'vizpex.verify_connection', arguments: {} });
-    expect(verify.isError).toBeUndefined();
+    expect(verify.isError).toBe(true);
     const verifyPayload = parseResult(verify);
-    expect((verify.structuredContent as any)?.ok).toBe(true);
-    expect(verifyPayload).toMatchObject({ ok: true, server: { name: '@vizpex/mcp-server', profile: 'editor' }, editor: { connected: true, revision: 1 }, recovery: { blocked: false, pending_count: 0 } });
+    expect((verify.structuredContent as any)?.ok).toBe(false);
+    expect(verifyPayload).toMatchObject({ ok: false, ready: false, server: { name: '@vizpex/mcp-server', profile: 'editor' }, editor: { connected: false, simulated: true, revision: 1 }, recovery: { blocked: false, pending_count: 0 } });
 
     const snapshot = await client.callTool({ name: 'vizpex.get_state_snapshot', arguments: {} });
     const snapshotPayload = parseResult(snapshot);

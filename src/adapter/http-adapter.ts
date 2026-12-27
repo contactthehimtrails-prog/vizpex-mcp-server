@@ -97,6 +97,10 @@ export class HttpEditorAdapter implements EditorAdapter {
     if (this.ws) {
       try {
         this.ws.removeAllListeners();
+        // ws emits an asynchronous error when a CONNECTING socket is closed.
+        // Keep an error handler after removing application listeners so shutdown
+        // cannot become an unhandled process-level exception.
+        this.ws.on('error', () => undefined);
         this.ws.close();
       } catch {
         // Socket was already closing.

@@ -7,8 +7,17 @@
   var send = document.getElementById('ai-send');
   var transcript = document.getElementById('ai-transcript');
   var status = document.getElementById('ai-status');
+  var progress = document.getElementById('ai-progress');
+  var activity = document.getElementById('activity-timeline');
   var messages = [];
   var running = false;
+
+  function addActivity(text) {
+    var item = document.createElement('li');
+    item.textContent = new Date().toLocaleTimeString() + ' — ' + text;
+    activity.appendChild(item);
+    while (activity.children.length > 100) activity.removeChild(activity.firstChild);
+  }
 
   function addMessage(role, content) {
     var item = document.createElement('p');
@@ -56,7 +65,9 @@
     }
     running = true;
     send.disabled = true;
+    progress.removeAttribute('value');
     status.textContent = 'Waiting for provider…';
+    addActivity('AI request started; waiting for provider.');
     var output = '';
     var overflow = false;
     child.stdout.setEncoding('utf8');
@@ -67,7 +78,9 @@
     child.on('error', function () {
       running = false;
       send.disabled = false;
+      progress.value = 0;
       status.textContent = 'Could not start the local chat helper.';
+      addActivity('AI request failed to start.');
     });
     child.on('close', function () {
       if (!running) return;
@@ -76,14 +89,18 @@
       var result;
       try { result = JSON.parse(output); } catch { result = null; }
       if (overflow || !result || result.ok !== true || typeof result.text !== 'string') {
+        progress.value = 0;
         status.textContent = result && typeof result.message === 'string' ? result.message : 'AI request failed. Check the provider settings.';
+        addActivity('AI request failed; no editing action was performed.');
         return;
       }
+      progress.value = 100;
       messages = candidate.concat([{ role: 'assistant', content: result.text }]);
       addMessage('user', text);
       addMessage('assistant', result.text);
       prompt.value = '';
       status.textContent = 'Response received. Premiere editing is not connected.';
+      addActivity('AI text response received; no Premiere edit was performed.');
     });
     child.stdin.on('error', function () { /* Child close reports failure. */ });
     child.stdin.end(JSON.stringify({ provider: provider.value, apiKey: selectedKey, model: selectedModel, messages: candidate }));

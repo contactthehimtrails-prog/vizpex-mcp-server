@@ -442,9 +442,9 @@ Output is stored on the session (`phase_a`), returned directly by `.analyze` and
 `vizpex.workflows.refclone.plan` builds a deterministic routing plan (`buildRoutingPlan`):
 
 - **Remotion route:** `HookAndCTACard` (`variant: "hook"` for the hook beat), `KineticCaptions` when a transcript exists (1–3 words per page, palette-matched highlight) and `LayeredSubjectScene` for a body accent beat — each with palette-matched props and `{width, height, fps, durationInFrames}` ready for the studio's `render.mjs --props`; the hook and CTA beats use `HookAndCTACard` with `variant: "hook"` / `"cta"`.
-- **Editor route:** one `clip.add` item per reference shot (placed on shot boundaries), `transition.apply` patches at every detected cut (snappy `zoomin` when either neighbouring shot is shorter than 1.2 s, smooth `fade` otherwise), `marker.add` for hook/body/CTA beats, and `caption.replace` with the transcript cues when a transcript is available.
+- **Editor route:** one `clip.add` item per reference shot, heuristic transition suggestions, hook/body/CTA markers, and transcript captions when available. The source used for the clips is the reference itself, not automatically selected replacement assets.
 
-`vizpex.workflows.refclone.apply_plan` applies the editor patches atomically with `expected_revision` (creating the output sequence, or building into an empty sequence you pass as `sequence_id`), adds markers/captions and returns `remotion_render_queue`. Render the queued compositions with the Remotion studio, combine them with the editor cut, then hand the rendered file to Phase C.
+Review the plan with the user first. `vizpex.workflows.refclone.apply_plan` requires `expected_revision` and explicit `confirm_reference_assembly: true`; this confirms use of the reference video itself. Suggested transitions are omitted unless `include_suggested_transitions: true` is explicitly chosen. The Remotion compositions are returned as `remotion_render_queue` and are **not** rendered or placed automatically.
 
 ### Phase C — 3-pass side-by-side visual diff loop
 
@@ -476,6 +476,7 @@ Related tools: `vizpex.workflows.export_for_preset` (preset encode + verificatio
 - **30 leaf folders** — 29 content leaves + `99_Normalized_Cache` (generated cache, not catalogued).
 - **`assets_manifest.json` v2.0** — written by `scripts/ingest_and_index.py`: per-asset path, kind, size, duration, width/height, fps, codec, sha256, `peak_offset_sec` for SFX/music, catalog match id, tags, source/license. Missing manifest → created empty by `setup_folders.py`.
 - **97-entry catalog** (`assets-schema/catalog.json`) — b-roll, stock, AI, overlays, transitions, textures, SFX, music, LUTs, voice and more, each with folder, filename, tags and description. **20 SFX entries** carry a suggested `peak_offset_sec` that ingest compares against the detected audio peak.
+- **The catalog is not a collection of media files.** A newly scaffolded library is empty. Add assets you have the rights to use, then run `ingest_and_index.py`; search and placement can only use indexed files that actually exist. Optional stock downloads require their configured provider credentials.
 - **`assets-schema/mogrt_registry.json`** (9 motion-graphic templates) and **`assets-schema/premiere_plugins_registry.json`** (8 effect/plugin references) — consumed by `vizpex.assets.*` tools and resources.
 - Domain tools: `vizpex.assets.search`, `vizpex.assets.get`, `vizpex.assets.list_catalog`, `vizpex.assets.ingest`, `vizpex.assets.stats`, `vizpex.assets.sfx_align`, `vizpex.assets.sfx_place_aligned`, `vizpex.assets.scaffold_folders`, `vizpex.assets.provider_status`, `vizpex.assets.fetch_stock` (env-gated providers), `vizpex.assets.reload`, `vizpex.assets.layout`.
 

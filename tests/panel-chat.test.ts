@@ -8,8 +8,8 @@ const source = readFileSync(new URL('../premiere-panel/chat.js', import.meta.url
 describe('Premiere panel text chat', () => {
   it('sends credentials over stdin, not arguments, and renders reply as text', () => {
     const elements: Record<string, any> = {};
-    for (const id of ['ai-provider', 'ai-model', 'ai-key', 'ai-prompt', 'ai-send', 'ai-transcript', 'ai-status']) {
-      elements[id] = { value: '', textContent: '', disabled: false, children: [], addEventListener(_event: string, fn: () => void) { this.click = fn; }, appendChild(child: unknown) { this.children.push(child); } };
+    for (const id of ['ai-provider', 'ai-model', 'ai-key', 'ai-prompt', 'ai-send', 'ai-transcript', 'ai-status', 'ai-progress', 'activity-timeline']) {
+      elements[id] = { value: '', textContent: '', disabled: false, children: [], addEventListener(_event: string, fn: () => void) { this.click = fn; }, appendChild(child: unknown) { this.children.push(child); }, removeAttribute() {} };
     }
     elements['ai-provider'].value = 'openai';
     elements['ai-model'].value = 'example-model';
@@ -42,5 +42,8 @@ describe('Premiere panel text chat', () => {
     child.emit('close', 0);
     expect(elements['ai-transcript'].children[1].children[1].textContent).toBe('<img onerror=bad>');
     expect(elements['ai-status'].textContent).toContain('Premiere editing is not connected');
+    expect(elements['ai-progress'].value).toBe(100);
+    expect(elements['activity-timeline'].children).toHaveLength(2);
+    expect(elements['activity-timeline'].children[1].textContent).toContain('no Premiere edit');
   });
 });

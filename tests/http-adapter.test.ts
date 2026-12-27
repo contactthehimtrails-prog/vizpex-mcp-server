@@ -1,4 +1,5 @@
 import { createServer, type IncomingHttpHeaders, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
+import { EventEmitter } from 'node:events';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
 import { WebSocketServer, type WebSocket as ServerWebSocket } from 'ws';
@@ -396,6 +397,21 @@ describe('HttpEditorAdapter — read failures', () => {
 });
 
 describe('HttpEditorAdapter — WebSocket revision stream', () => {
+  it('absorbs asynchronous errors when closing a connecting socket', async () => {
+    class ConnectingSocket extends EventEmitter {
+      close() {
+        queueMicrotask(() => this.emit('error', new Error('closed before connection')));
+      }
+    }
+    const adapter = new HttpEditorAdapter({
+      baseUrl: 'http://127.0.0.1:1',
+      watch: true,
+      WebSocketImpl: ConnectingSocket as never,
+    });
+    adapter.close();
+    await Promise.resolve();
+  });
+
   async function waitFor(predicate: () => boolean, timeoutMs = 3_000): Promise<void> {
     const started = Date.now();
     while (!predicate()) {

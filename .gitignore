@@ -26,7 +26,7 @@ release-artifacts/
 # Rendered media and local asset libraries
 out/
 renders/
-assets/
+/assets/
 VizpexAssets/
 *.mp4
 *.mov
