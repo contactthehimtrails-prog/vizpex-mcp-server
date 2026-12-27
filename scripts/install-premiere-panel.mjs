@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { cp, mkdir, readFile, readdir, lstat } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, lstat, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -62,6 +62,14 @@ async function main() {
   } else {
     await cp(source, destination, { recursive: true, force: false, errorOnExist: true });
     console.log(`Installed diagnostic panel: ${destination}`);
+  }
+  const helper = join(root, 'scripts', 'panel-chat.mjs');
+  if (!(await statIfExists(join(root, 'dist', 'ai', 'provider.js')))) {
+    console.error('Chat backend is not built. Run npm run build and reinstall the panel.');
+    process.exitCode = 1;
+  } else {
+    await writeFile(join(destination, 'panel-config.js'),
+      `window.VIZPEX_PANEL_CONFIG = ${JSON.stringify({ node: process.execPath, helper })};\n`, { mode: 0o600 });
   }
   if (process.argv.includes('--skip-debug')) {
     console.log('CEP debug setting unchanged (--skip-debug).');

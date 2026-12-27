@@ -17,6 +17,10 @@
     .ready { color: #6ce0b0; } .error { color: #ff8585; }
     button { width: 100%; padding: 10px; background: #7659ff; color: white; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; }
     button:disabled { opacity: .6; cursor: default; }
+    label { display: block; color: #aaaab6; margin: 10px 0 4px; }
+    input, select, textarea { width: 100%; color: #f5f5f7; background: #1c1c22; border: 1px solid #40404a; border-radius: 5px; padding: 8px; font: inherit; }
+    textarea { min-height: 80px; resize: vertical; }
+    #ai-transcript { max-height: 240px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -30,6 +34,23 @@
     <p id="detail">These read-only checks do not connect the MCP server to Premiere.</p>
     <button id="check" type="button">Check Premiere connection</button>
   </section>
+  <section>
+    <h2>AI chat — text only</h2>
+    <p>Sending shares this conversation with the selected provider and may incur charges. The API key stays in this panel session; it is not saved by Vizpex. Premiere editing and export are not connected.</p>
+    <label for="ai-provider">Provider</label>
+    <select id="ai-provider"><option value="openai">OpenAI</option><option value="anthropic">Anthropic (Claude)</option></select>
+    <label for="ai-model">Model ID</label>
+    <input id="ai-model" type="text" placeholder="Enter your provider model ID" autocomplete="off">
+    <label for="ai-key">API key</label>
+    <input id="ai-key" type="password" autocomplete="off" spellcheck="false">
+    <div id="ai-transcript" aria-live="polite"></div>
+    <label for="ai-prompt">Message</label>
+    <textarea id="ai-prompt"></textarea>
+    <button id="ai-send" type="button">Send to provider</button>
+    <p id="ai-status" aria-live="polite"></p>
+  </section>
+  <script src="./panel-config.js"></script>
   <script src="./panel.js"></script>
+  <script src="./chat.js"></script>
 </body>
 </html>

@@ -5,6 +5,12 @@ use a localhost page or a localhost health endpoint. It does **not** implement
 the editor bridge, provide
 editing operations, or export video.
 
+The panel also provides text-only OpenAI/Anthropic chat. Enter a model ID and
+API key in the panel; sending transmits the conversation to that provider and
+may incur charges. Keys are held in memory for the panel session and sent to the
+local helper through stdin; Vizpex does not intentionally save them. This chat
+cannot invoke tools or edit Premiere. Codex and OpenCode are not integrated.
+
 The manifest targets Premiere Pro 25 and newer. Compatibility with individual
 Premiere 25, 26 and 27 builds has not been verified. An actual file-based
 bridge and editor adapter integration are still required before
