@@ -19,6 +19,11 @@ page is partial; it does not connect Vizpex editing. The registry tool
 `clip_offset` and the first page's `expected_sequence_id`. Pages do not form
 an atomic timeline snapshot if the project changes between requests.
 
+`vizpex.system.preview_premiere_edit` can request a read-only insert/remove
+preview for a saved project in a persistent connector session. The review does
+not expose an apply token: Vizpex does not yet implement safe application,
+recovery, or real timeline editing.
+
 The manifest targets Premiere Pro 25 and newer. Compatibility with individual
 Premiere 25, 26 and 27 builds has not been verified. An actual file-based
 bridge and editor adapter integration are still required before

@@ -135,7 +135,7 @@ describe('VizpexGateway — invoke pipeline', () => {
       profile: 'editor',
       allow_admin: false,
       adapter: 'local',
-      registry: { total: 856, searchable: 856, always_on_excluded: 5 },
+      registry: { total: 857, searchable: 857, always_on_excluded: 5 },
       default_preset: 'social.reels_tiktok_shorts',
     });
     expect(info.always_on_tools).toEqual([
@@ -546,7 +546,7 @@ describe('VizpexGateway — capability profiles', () => {
     expect(gateway.searchTools({ query: 'xfade', profile: 'editor', limit: 100 }).total).toBe(0);
 
     const all = gateway.searchTools({ limit: 100 });
-    expect(all.total).toBe(72);
+    expect(all.total).toBe(73);
     expect(all.tools.every((t) => t.profile === 'readonly')).toBe(true);
     // Only domains that contain readonly tools are listed (16 of 18).
     const listing = gateway.domainListing();
@@ -556,7 +556,7 @@ describe('VizpexGateway — capability profiles', () => {
     expect(listing.map((d) => d.domain)).not.toContain('sequence');
     expect(listing.find((d) => d.domain === 'presets')?.count).toBe(15);
     const totals = listing.reduce((sum, d) => sum + d.count, 0);
-    expect(totals).toBe(72);
+    expect(totals).toBe(73);
 
     const denied = await gateway.invokeTool({ tool: 'vizpex.sequence.create', arguments: { name: 'Nope', expected_revision: 1 } });
     expect(denied).toMatchObject({ ok: false, code: 'CAPABILITY_DENIED', details: { required_profile: 'editor', active_profile: 'readonly' } });
@@ -783,7 +783,7 @@ describe('VizpexGateway — uncertain outcomes and recovery', () => {
     expect(verify.always_on_tools).toBeUndefined();
     expect(Array.isArray(verify.warnings)).toBe(true);
     expect(verify.recovery).toEqual({ blocked: false, pending_count: 0 });
-    expect(gateway.describe()).toMatchObject({ ok: true, profile: 'editor', adapter: 'local', registry: { total: 856, searchable: 856 } });
+    expect(gateway.describe()).toMatchObject({ ok: true, profile: 'editor', adapter: 'local', registry: { total: 857, searchable: 857 } });
 
     // A second gateway over the same store sees the persisted project.
     const second = createGateway(testConfig(dir));
@@ -865,7 +865,7 @@ describe('MCP server over in-memory transport', () => {
     const snapshot = await client.callTool({ name: 'vizpex.get_state_snapshot', arguments: {} });
     const snapshotPayload = parseResult(snapshot);
     expect(snapshot.isError).toBeUndefined();
-    expect(snapshotPayload).toMatchObject({ ok: true, project: { revision: 1 }, capability_profile: 'editor', default_preset: 'social.reels_tiktok_shorts', registry: { total: 856, searchable: 856, domains: 18 } });
+    expect(snapshotPayload).toMatchObject({ ok: true, project: { revision: 1 }, capability_profile: 'editor', default_preset: 'social.reels_tiktok_shorts', registry: { total: 857, searchable: 857, domains: 18 } });
     expect(snapshotPayload.graph).toBeUndefined();
     expect(snapshotPayload.audit).toBeUndefined();
 
@@ -962,7 +962,7 @@ describe('MCP server over in-memory transport', () => {
     expect(serverInfo).toMatchObject({ ok: true, name: '@vizpex/mcp-server', active_profile: 'editor', allow_admin: false, default_preset: 'social.reels_tiktok_shorts' });
     expect(serverInfo.always_on_tools).toHaveLength(5);
     const capabilities = await readJson('vizpex://server/capabilities');
-    expect(capabilities.registry).toMatchObject({ total_tools: 856, searchable_domain_tools: 856, by_profile: { readonly: 72, editor: 773, admin: 11 } });
+    expect(capabilities.registry).toMatchObject({ total_tools: 857, searchable_domain_tools: 857, by_profile: { readonly: 73, editor: 773, admin: 11 } });
     expect(capabilities.registry.domains).toHaveLength(18);
     expect(await readJson('vizpex://safety/rules')).toMatchObject({ ok: true, revision_guard: { missing_revision: expect.stringContaining('EXPECTED_REVISION_REQUIRED') }, profiles: { admin: expect.stringContaining('VIZPEX_ALLOW_ADMIN=1') } });
     expect(await readJson('vizpex://project/state')).toMatchObject({ ok: true, project: { revision: 1, id: expect.stringMatching(/^prj_/) } });
@@ -982,7 +982,7 @@ describe('MCP server over in-memory transport', () => {
     expect(catalog.catalog_entry_count).toBe(97);
     expect(catalog.entries).toHaveLength(97);
     const domains = await readJson('vizpex://registry/domains');
-    expect(domains.total).toBe(856);
+    expect(domains.total).toBe(857);
     expect(domains.domains).toHaveLength(18);
     expect(await readJson('vizpex://workflows/reference-clone-master')).toMatchObject({ ok: true, workflow_id: 'reference-clone-master', version: 2, mandatory: true, phases: [{ phase: 'A' }, { phase: 'B' }, { phase: 'C' }] });
     const remotion = await readJson('vizpex://remotion/compositions');

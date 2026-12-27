@@ -167,6 +167,7 @@ async function runStdio(parsed: ParsedArgs): Promise<void> {
     } catch {
       // ignore close errors during shutdown
     }
+    await gateway.close().catch(() => {});
     process.exit(0);
   };
   process.on('SIGINT', () => void shutdown('SIGINT'));
@@ -228,6 +229,7 @@ async function runHttp(parsed: ParsedArgs): Promise<void> {
     closing = true;
     process.stderr.write(`[vizpex-mcp] received ${signal}, shutting down HTTP server\n`);
     await started.close();
+    await gateway.close().catch(() => {});
     process.exit(0);
   };
   process.on('SIGINT', () => void shutdown('SIGINT'));

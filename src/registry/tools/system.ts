@@ -16,6 +16,46 @@ const frameRateArgs = {
 };
 
 export const systemTools: ToolDefinition[] = [
+  tool('vizpex.system.preview_premiere_edit', {
+    title: 'Preview Premiere edit plan',
+    summary: 'Preview a bounded insert/remove plan against a saved Premiere project. Read-only; Vizpex cannot apply this preview.',
+    profile: 'readonly',
+    side_effect: 'none',
+    tags: ['premiere', 'preview', 'sequence', 'read-only'],
+    input_schema: obj({
+      expected_project_path: s.str('Absolute path of the saved Premiere project.', { minLength: 1, maxLength: 4096 }),
+      sequence_id: s.str('Exact target sequence ID.', { minLength: 1, maxLength: 512 }),
+      operations: s.arr('Ordered insert or remove operations.', obj({
+        type: s.enum('Operation type.', ['insert_clip', 'remove_clip']),
+        item_id: s.str('Project item ID for insert.', { minLength: 1, maxLength: 512 }),
+        node_id: s.str('Timeline clip node ID for remove.', { minLength: 1, maxLength: 512 }),
+        start_seconds: s.num('Insert time in sequence seconds.', { min: 0 }),
+        video_track_index: s.int('Zero-based video track index.', { min: 0 }),
+        audio_track_index: s.int('Zero-based audio track index.', { min: 0 }),
+        ripple: s.bool('Request ripple removal.'),
+        include_linked: s.bool('Include linked clips in a non-ripple removal.'),
+      }, ['type']), { minItems: 1, maxItems: 100 }),
+    }, ['expected_project_path', 'sequence_id', 'operations']),
+    handler: async (args, ctx) => {
+      for (const operation of args.operations) {
+        if ((operation.type === 'insert_clip' && (!operation.item_id || operation.start_seconds === undefined)) ||
+            (operation.type === 'remove_clip' && !operation.node_id)) {
+          throw new VizpexError('PREMIERE_PREVIEW_INVALID', 'Insert requires item_id and start_seconds; remove requires node_id.');
+        }
+      }
+      const result = await ctx.getPremierePreviewSession().preview({
+        sequence_id: args.sequence_id, operations: args.operations,
+      }, args.expected_project_path);
+      const data = result.data as Record<string, unknown>;
+      const { confirmationToken: _token, ...review } = data;
+      return {
+        ok: true, scope: 'premiere-read-only-preview', applied: false, can_apply: false,
+        warning: 'Preview only. Vizpex cannot apply this plan; the session token is not exposed.',
+        review,
+      };
+    },
+  }),
+
   tool('vizpex.system.inspect_premiere_sequence', {
     title: 'Inspect active Premiere sequence',
     summary: 'Read one bounded page of the active Premiere sequence through the separately installed Premiere MCP connector. This does not enable Vizpex editing.',

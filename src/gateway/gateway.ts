@@ -1,5 +1,6 @@
 import { join } from 'node:path';
 import { createEditorAdapter } from '../adapter/index.js';
+import { PremierePreviewSession } from '../adapter/premiere-preview-session.js';
 import type { EditorAdapter } from '../adapter/types.js';
 import { AssetLibrary, loadCatalogFromFile } from '../assets/manifest.js';
 import type { AssetCatalog } from '../assets/schema.js';
@@ -102,6 +103,7 @@ export class VizpexGateway {
   readonly ffmpeg: FFmpegRunner;
   private readonly configuredProfile: CapabilityProfile;
   private readonly scopedRegistries = new Map<CapabilityProfile, ToolRegistry>();
+  private premierePreviewSession: PremierePreviewSession | null = null;
 
   constructor(options: VizpexGatewayOptions) {
     this.config = options.config;
@@ -188,11 +190,21 @@ export class VizpexGateway {
       registry,
       loadAssetLibrary: () => this.loadAssetLibrary(),
       getAssetCatalog: () => this.getAssetCatalog(),
+      getPremierePreviewSession: () => {
+        if (!this.premierePreviewSession || this.premierePreviewSession.isClosed) this.premierePreviewSession = new PremierePreviewSession();
+        return this.premierePreviewSession;
+      },
       ...(expectedRevision !== undefined ? { expectedRevision } : {}),
       idempotencyKey,
       toolName: tool.name,
       profile: effectiveProfile,
     };
+  }
+
+  async close(): Promise<void> {
+    if (this.premierePreviewSession && !this.premierePreviewSession.isClosed) {
+      await this.premierePreviewSession.close();
+    }
   }
 
   /**

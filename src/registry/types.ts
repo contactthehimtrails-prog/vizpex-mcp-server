@@ -7,6 +7,7 @@ import type { RecoveryManager } from '../safety/recovery.js';
 import type { RefCloneManager } from '../workflows/refclone.js';
 import type { ToolResult } from '../util/result.js';
 import type { JsonSchema } from './json-schema.js';
+import type { PremierePreviewSession } from '../adapter/premiere-preview-session.js';
 
 export type ToolSideEffect = 'none' | 'filesystem' | 'project';
 
@@ -21,6 +22,7 @@ export interface ToolContext {
   /** Load the asset library (manifest v2.0 + starter catalog) from the configured asset root. */
   loadAssetLibrary: () => Promise<AssetLibrary>;
   getAssetCatalog: () => Promise<AssetCatalog | null>;
+  getPremierePreviewSession: () => PremierePreviewSession;
   /** Validated expected revision for project-mutating tools. */
   expectedRevision?: number;
   idempotencyKey: string;

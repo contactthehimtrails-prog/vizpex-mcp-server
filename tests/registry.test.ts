@@ -21,8 +21,8 @@ describe('tool registry', () => {
     const tools = registry.list({ includeHidden: true });
     const counts = registry.counts();
     expect(counts.total).toBeGreaterThanOrEqual(MIN_REGISTRY_TOOLS);
-    expect(counts.total).toBe(856);
-    expect(counts.searchable).toBe(856);
+    expect(counts.total).toBe(857);
+    expect(counts.searchable).toBe(857);
     expect(counts.always_on_excluded).toBe(5);
     expect(new Set(tools.map((t) => t.name)).size).toBe(tools.length);
     expect(Object.keys(counts.by_domain)).toHaveLength(18);
@@ -48,14 +48,14 @@ describe('tool registry', () => {
       timecode: 6,
       checkpoint: 5,
       marker: 4,
-      system: 5,
+      system: 6,
       recovery: 2,
     });
-    expect(counts.by_profile).toEqual({ readonly: 72, editor: 773, admin: 11 });
-    expect(counts.by_side_effect).toEqual({ none: 73, filesystem: 34, project: 749 });
+    expect(counts.by_profile).toEqual({ readonly: 73, editor: 773, admin: 11 });
+    expect(counts.by_side_effect).toEqual({ none: 74, filesystem: 34, project: 749 });
     expect(registryDigest(registry)).toMatchObject({
-      total: 856,
-      searchable: 856,
+      total: 857,
+      searchable: 857,
       always_on_excluded: 5,
       domains: 18,
     });
@@ -299,7 +299,7 @@ describe('registry search', () => {
   it('limits host-specific branding to the explicit Premiere inspection tool', () => {
     const banned = /\b(adobe|premiere|cep|uxp|extendscript)\b/i;
     for (const item of registry.list({ includeHidden: true })) {
-      if (item.name === 'vizpex.system.inspect_premiere_sequence') continue;
+      if (['vizpex.system.inspect_premiere_sequence', 'vizpex.system.preview_premiere_edit'].includes(item.name)) continue;
       const publicText = [item.name, item.title, item.summary, item.description, item.category, ...item.tags].join(' ');
       const normalized = publicText.replace(/premiere_plugins_registry/gi, '').replace(/11_Premiere_FX_Templates/gi, '');
       expect(normalized, item.name).not.toMatch(banned);
