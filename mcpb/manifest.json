@@ -1,0 +1,79 @@
+{
+  "manifest_version": "0.3",
+  "name": "vizpex-mcp-server",
+  "display_name": "Vizpex MCP Server",
+  "version": "1.0.0",
+  "description": "Local-first video editing MCP server: 5 always-on tools, 700+ domain tools, FFmpeg engine, 30-folder asset library, reference-clone-master v2 workflow and social/broadcast compliance presets.",
+  "long_description": "Vizpex MCP Server turns any MCP client into a local video editing workstation. It exposes exactly five always-on tools (verify_connection, get_state_snapshot, audit_timeline, search_tools, invoke_tool) in front of a deduplicated registry of 700+ namespaced editing tools covering projects, sequences, clips, keyframes, transitions, audio, captions, assets, presets and the reference-clone-master v2 workflow. Media work runs locally through FFmpeg/ffprobe, optional faster-whisper transcription, optional rembg cutouts and a bundled Remotion studio for motion graphics. Nothing is uploaded and no paid API is required.",
+  "author": {
+    "name": "Vizpex",
+    "url": "https://github.com/vizpex/vizpex-mcp-server"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vizpex/vizpex-mcp-server"
+  },
+  "homepage": "https://github.com/vizpex/vizpex-mcp-server",
+  "documentation": "https://github.com/vizpex/vizpex-mcp-server#readme",
+  "support": "https://github.com/vizpex/vizpex-mcp-server/issues",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "vizpex",
+    "video-editing",
+    "ffmpeg",
+    "remotion",
+    "captions",
+    "faster-whisper",
+    "asset-library",
+    "reference-clone"
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20.0.0",
+      "python": ">=3.9.0"
+    }
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/dist/cli.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/dist/cli.js", "stdio"],
+      "env": {
+        "VIZPEX_PROFILE": "editor",
+        "VIZPEX_ADAPTER": "local",
+        "VIZPEX_FFMPEG": "ffmpeg",
+        "VIZPEX_FFPROBE": "ffprobe",
+        "VIZPEX_PYTHON": "python3"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "vizpex.verify_connection",
+      "description": "Check the editor adapter, FFmpeg/ffprobe, Python helpers, registry and recovery ledger before editing."
+    },
+    {
+      "name": "vizpex.get_state_snapshot",
+      "description": "Read the current revision, project/sequence summary, timeline audit, recovery status and registry summary."
+    },
+    {
+      "name": "vizpex.audit_timeline",
+      "description": "Audit a sequence against a delivery preset (safe areas, captions, loudness, gaps, media links, overlaps)."
+    },
+    {
+      "name": "vizpex.search_tools",
+      "description": "Search the 700+ namespaced domain tools by keyword, domain, category or side effect."
+    },
+    {
+      "name": "vizpex.invoke_tool",
+      "description": "Invoke a domain tool with validated arguments, revision guard, recovery tokens and post-edit readback."
+    }
+  ],
+  "tools_generated": false,
+  "prompts_generated": true
+}

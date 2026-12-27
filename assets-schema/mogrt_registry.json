@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0",
+  "name": "Vizpex MOGRT Registry",
+  "description": "Metadata for the nine starter motion-graphics templates in 04_MOGRTs. .mogrt files are user-supplied; every entry lists the text fields a template exposes plus a built-in Remotion fallback for machines without native template import.",
+  "install_folder": "04_MOGRTs",
+  "default_duration_sec": 5,
+  "templates": [
+    {
+      "id": "mogrt.title.bold_kinetic_headline",
+      "name": "Bold Kinetic Headline",
+      "folder": "04_MOGRTs/titles_lower_thirds",
+      "file": "bold_kinetic_headline.mogrt",
+      "category": "titles",
+      "duration_sec": 5,
+      "text_fields": [
+        {
+          "field": "Headline",
+          "label": "Headline",
+          "default_value": "STOP SCROLLING",
+          "max_chars": 42
+        },
+        {
+          "field": "Kicker",
+          "label": "Kicker",
+          "default_value": "THREE QUICK WINS",
+          "max_chars": 28
+        }
+      ],
+      "remotion_fallback": "HookAndCTACard",
+      "notes": "Provide a licensed .mogrt at folder/file to enable native import; otherwise render the Remotion fallback."
+    },
+    {
+      "id": "mogrt.title.minimal_lower_third",
+      "name": "Minimal Lower Third",
+      "folder": "04_MOGRTs/titles_lower_thirds",
+      "file": "minimal_lower_third.mogrt",
+      "category": "titles",
+      "duration_sec": 6,
+      "text_fields": [
+        {
+          "field": "Name",
+          "label": "Name",
+          "default_value": "Aarav Mehta",
+          "max_chars": 28
+        },
+        {
+          "field": "Role",
+          "label": "Role",
+          "default_value": "Creator & Editor",
+          "max_chars": 28
+        }
+      ],
+      "remotion_fallback": "HookAndCTACard",
+      "notes": "Provide a licensed .mogrt at folder/file to enable native import; otherwise render the Remotion fallback."
+    },
+    {
+      "id": "mogrt.title.chapter_number_card",
+      "name": "Chapter Number Card",
+      "folder": "04_MOGRTs/titles_lower_thirds",
+      "file": "chapter_number_card.mogrt",
+      "category": "titles",
+      "duration_sec": 4,
+      "text_fields": [
+        {
+          "field": "Chapter",
+          "label": "Chapter",
+          "default_value": "01",
+          "max_chars": 28
+        },
+        {
+          "field": "Title",
+          "label": "Title",
+          "default_value": "THE HOOK",
+          "max_chars": 28
+        }
+      ],
+      "remotion_fallback": "HookAndCTACard",
+      "notes": "Provide a licensed .mogrt at folder/file to enable native import; otherwise render the Remotion fallback."
+    },
+    {
+      "id": "mogrt.overlay.poll_sticker",
+      "name": "Poll Sticker",
+      "folder": "04_MOGRTs/social_overlays",
+      "file": "poll_sticker.mogrt",
+      "category": "social_overlays",
+      "duration_sec": 6,
+      "text_fields": [
+        {
+          "field": "Question",
+          "label": "Question",
+          "default_value": "Which edit wins?",
+          "max_chars": 28
+        },
+        {
+          "field": "OptionA",
+          "label": "Option A",
+          "default_value": "A · Clean cut",
+          "max_chars": 28
+        },
+        {
+          "field": "OptionB",
+          "label": "Option B",
+          "default_value": "B · Kinetic captions",
+          "max_chars": 28
+        }
+      ],
+      "remotion_fallback": "KineticCaptions",
+      "notes": "Provide a licensed .mogrt at folder/file to enable native import; otherwise render the Remotion fallback."
+    },
+    {
+      "id": "mogrt.overlay.comment_reply_card",
+      "name": "Comment Reply Card",
+      "folder": "04_MOGRTs/social_overlays",
+      "file": "comment_reply_card.mogrt",
+      "category": "social_overlays",
+      "duration_sec": 5,
+      "text_fields": [
+        {
+          "field": "Username",
+          "label": "Username",
+          "default_value": "@vizpex",
+          "max_chars": 28
+        },
+        {
+          "field": "Comment",
+          "label": "Comment",
+          "default_value": "This workflow is a lifesaver!",
+          "max_chars": 80
+        }
+      ],
+      "remotion_fallback": "KineticCaptions",
+      "notes": "Provide a licensed .mogrt at folder/file to enable native import; otherwise render the Remotion fallback."
+    },
+    {
+      "id": "mogrt.overlay.countdown_timer",
+      "name": "Countdown Timer",
+      "folder": "04_MOGRTs/social_overlays",
+      "file": "countdown_timer.mogrt",
+      "category": "social_overlays",
+      "duration_sec": 3,
+      "text_fields": [
+        {
+          "field": "Label",
+          "label": "Label",
+          "default_value": "New drop",
+          "max_chars": 28
+        },
+        {
+          "field": "From",
+          "label": "From",
+          "default_value": "3",
+          "max_chars": 28
+        }
+      ],
+      "remotion_fallback": "KineticCaptions",
+      "notes": "Provide a licensed .mogrt at folder/file to enable native import; otherwise render the Remotion fallback."
+    },
+    {
+      "id": "mogrt.cta.subscribe_pill_pulse",
+      "name": "Subscribe Pill Pulse",
+      "folder": "04_MOGRTs/subscribe_ctas",
+      "file": "subscribe_pill_pulse.mogrt",
+      "category": "cta",
+      "duration_sec": 4,
+      "text_fields": [
+        {
+          "field": "Handle",
+          "label": "Handle",
+          "default_value": "@vizpex",
+          "max_chars": 28
+        },
+        {
+          "field": "Label",
+          "label": "Label",
+          "default_value": "New drop",
+          "max_chars": 28
+        }
+      ],
+      "remotion_fallback": "HookAndCTACard",
+      "notes": "Provide a licensed .mogrt at folder/file to enable native import; otherwise render the Remotion fallback."
+    },
+    {
+      "id": "mogrt.cta.follow_save_share_bar",
+      "name": "Follow Save Share Bar",
+      "folder": "04_MOGRTs/subscribe_ctas",
+      "file": "follow_save_share_bar.mogrt",
+      "category": "cta",
+      "duration_sec": 5,
+      "text_fields": [
+        {
+          "field": "Handle",
+          "label": "Handle",
+          "default_value": "@vizpex",
+          "max_chars": 28
+        }
+      ],
+      "remotion_fallback": "HookAndCTACard",
+      "notes": "Provide a licensed .mogrt at folder/file to enable native import; otherwise render the Remotion fallback."
+    },
+    {
+      "id": "mogrt.cta.link_in_bio_arrow",
+      "name": "Link In Bio Arrow",
+      "folder": "04_MOGRTs/subscribe_ctas",
+      "file": "link_in_bio_arrow.mogrt",
+      "category": "cta",
+      "duration_sec": 4,
+      "text_fields": [
+        {
+          "field": "Label",
+          "label": "Label",
+          "default_value": "New drop",
+          "max_chars": 28
+        },
+        {
+          "field": "Handle",
+          "label": "Handle",
+          "default_value": "@vizpex",
+          "max_chars": 28
+        }
+      ],
+      "remotion_fallback": "HookAndCTACard",
+      "notes": "Provide a licensed .mogrt at folder/file to enable native import; otherwise render the Remotion fallback."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "vizpex": {
+      "command": "npx",
+      "args": ["-y", "@vizpex/mcp-server@latest", "stdio"],
+      "env": {
+        "VIZPEX_PROFILE": "editor",
+        "VIZPEX_ADAPTER": "local"
+      }
+    }
+  }
+}

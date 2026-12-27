@@ -1,0 +1,1893 @@
+{
+  "schema_version": "1.0",
+  "name": "Vizpex Asset Library Starter Catalog",
+  "description": "A 97-slot starter catalog covering 29 content leaf folders of the 30-leaf Vizpex asset library (99_Normalized_Cache is generated and never catalogued). Entries describe the media to add locally — nothing is downloaded at install time. Place matching files in each folder (or fetch env-gated providers with scripts/fetch_assets_cli.py) and run scripts/ingest_and_index.py to build assets_manifest.json v2.0.",
+  "leaf_folder_count": 30,
+  "catalog_entry_count": 97,
+  "content_leaf_folders": 29,
+  "entries": [
+    {
+      "id": "broll.people.office_team_collab",
+      "title": "Team collaborating around a laptop",
+      "folder": "01_BRoll/broll_people",
+      "kind": "broll",
+      "filename": "broll_people_office_team_collab.mp4",
+      "tags": [
+        "team",
+        "office",
+        "meeting",
+        "laptop",
+        "collaboration",
+        "work"
+      ],
+      "duration_sec": 6,
+      "description": "Bright office wide shot of four colleagues reviewing work on one laptop; ideal for productivity and SaaS hooks.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.people.coffee_shop_creator",
+      "title": "Creator writing in a notebook at a cafe",
+      "folder": "01_BRoll/broll_people",
+      "kind": "broll",
+      "filename": "broll_people_coffee_shop_creator.mp4",
+      "tags": [
+        "cafe",
+        "creator",
+        "notebook",
+        "lifestyle",
+        "journal"
+      ],
+      "duration_sec": 5.5,
+      "description": "Window-lit cafe shot of a creator journaling beside a flat white; works for morning routines and study content.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.people.city_walk_pov",
+      "title": "Over-the-shoulder POV of a commuter walking downtown",
+      "folder": "01_BRoll/broll_people",
+      "kind": "broll",
+      "filename": "broll_people_city_walk_pov.mp4",
+      "tags": [
+        "pov",
+        "walk",
+        "commuter",
+        "city",
+        "street"
+      ],
+      "duration_sec": 6.5,
+      "description": "Handheld follow shot through a busy downtown sidewalk for day-in-the-life and travel storytelling.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.people.gym_training",
+      "title": "Athlete chalking hands before a lift",
+      "folder": "01_BRoll/broll_people",
+      "kind": "broll",
+      "filename": "broll_people_gym_training.mp4",
+      "tags": [
+        "gym",
+        "fitness",
+        "athlete",
+        "training",
+        "motivation"
+      ],
+      "duration_sec": 5,
+      "description": "Low-angle slow-motion gym shot for fitness motivation, discipline and challenge beats.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.people.friends_laughing_park",
+      "title": "Friends laughing on a picnic blanket at golden hour",
+      "folder": "01_BRoll/broll_people",
+      "kind": "broll",
+      "filename": "broll_people_friends_laughing_park.mp4",
+      "tags": [
+        "friends",
+        "park",
+        "golden hour",
+        "lifestyle",
+        "summer"
+      ],
+      "duration_sec": 6,
+      "description": "Warm backlit lifestyle shot of friends laughing outdoors; great for community and feel-good segments.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.city.skyline_golden_hour",
+      "title": "Aerial push-in on a downtown skyline at golden hour",
+      "folder": "01_BRoll/broll_city",
+      "kind": "broll",
+      "filename": "broll_city_skyline_golden_hour.mp4",
+      "tags": [
+        "skyline",
+        "aerial",
+        "drone",
+        "golden hour",
+        "establishing"
+      ],
+      "duration_sec": 8,
+      "description": "Establishing drone push-in over a downtown skyline bathed in warm light.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.city.night_traffic_timelapse",
+      "title": "Long-exposure night traffic light trails",
+      "folder": "01_BRoll/broll_city",
+      "kind": "broll",
+      "filename": "broll_city_night_traffic_timelapse.mp4",
+      "tags": [
+        "night",
+        "traffic",
+        "timelapse",
+        "neon",
+        "urban"
+      ],
+      "duration_sec": 7,
+      "description": "Locked-off timelapse of night traffic trails for tech, city and late-night themes.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.city.subway_platform_rush",
+      "title": "Rush-hour crowd on a subway platform",
+      "folder": "01_BRoll/broll_city",
+      "kind": "broll",
+      "filename": "broll_city_subway_platform_rush.mp4",
+      "tags": [
+        "subway",
+        "rush hour",
+        "crowd",
+        "commute",
+        "urban"
+      ],
+      "duration_sec": 5,
+      "description": "Gimbal tracking shot of commuters moving through a subway platform at rush hour.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.city.rainy_street_reflections",
+      "title": "Neon reflections on a rainy crosswalk",
+      "folder": "01_BRoll/broll_city",
+      "kind": "broll",
+      "filename": "broll_city_rainy_street_reflections.mp4",
+      "tags": [
+        "rain",
+        "neon",
+        "reflection",
+        "night",
+        "moody"
+      ],
+      "duration_sec": 6,
+      "description": "Low-angle shot of rain rippling neon reflections on asphalt; pairs with lo-fi and reflective voiceover.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.city.aerial_highway_interchange",
+      "title": "Top-down drone orbit of a highway interchange",
+      "folder": "01_BRoll/broll_city",
+      "kind": "broll",
+      "filename": "broll_city_aerial_highway_interchange.mp4",
+      "tags": [
+        "drone",
+        "aerial",
+        "highway",
+        "top down",
+        "city"
+      ],
+      "duration_sec": 8,
+      "description": "Top-down drone orbit over a highway cloverleaf for scale and logistics themes.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.nature.mountain_sunrise_drone",
+      "title": "Drone reveal over misty mountain ridges at sunrise",
+      "folder": "01_BRoll/broll_nature",
+      "kind": "broll",
+      "filename": "broll_nature_mountain_sunrise_drone.mp4",
+      "tags": [
+        "mountain",
+        "sunrise",
+        "drone",
+        "mist",
+        "epic"
+      ],
+      "duration_sec": 9,
+      "description": "Epic forward drone reveal across layered mountain ridges at sunrise; strong for motivation and travel.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.nature.ocean_waves_cliff",
+      "title": "Slow-motion waves breaking on a rocky cliff",
+      "folder": "01_BRoll/broll_nature",
+      "kind": "broll",
+      "filename": "broll_nature_ocean_waves_cliff.mp4",
+      "tags": [
+        "ocean",
+        "waves",
+        "slow motion",
+        "cliff",
+        "calm"
+      ],
+      "duration_sec": 6,
+      "description": "High-frame-rate ocean waves crashing against a cliff; calm breathing room or metaphor for persistence.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.nature.forest_light_rays",
+      "title": "Sunbeams filtering through a tall pine forest",
+      "folder": "01_BRoll/broll_nature",
+      "kind": "broll",
+      "filename": "broll_nature_forest_light_rays.mp4",
+      "tags": [
+        "forest",
+        "sunbeams",
+        "trees",
+        "nature",
+        "peaceful"
+      ],
+      "duration_sec": 7,
+      "description": "Slow tilt up through a pine forest with visible sunbeams; ideal for wellness and mindfulness.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.nature.desert_dunes_wind",
+      "title": "Wind rippling the crest of desert sand dunes",
+      "folder": "01_BRoll/broll_nature",
+      "kind": "broll",
+      "filename": "broll_nature_desert_dunes_wind.mp4",
+      "tags": [
+        "desert",
+        "dunes",
+        "wind",
+        "sand",
+        "minimal"
+      ],
+      "duration_sec": 6,
+      "description": "Minimal telephoto shot of wind lifting sand from a dune crest for warm minimal backgrounds.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.nature.waterfall_wide",
+      "title": "Wide establishing shot of a two-tier waterfall",
+      "folder": "01_BRoll/broll_nature",
+      "kind": "broll",
+      "filename": "broll_nature_waterfall_wide.mp4",
+      "tags": [
+        "waterfall",
+        "wide",
+        "nature",
+        "travel",
+        "fresh"
+      ],
+      "duration_sec": 8,
+      "description": "Wide establishing shot of a two-tier waterfall surrounded by lush greenery.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.tech.macro_circuit_board",
+      "title": "Macro slider across an illuminated circuit board",
+      "folder": "01_BRoll/broll_tech",
+      "kind": "broll",
+      "filename": "broll_tech_macro_circuit_board.mp4",
+      "tags": [
+        "circuit",
+        "macro",
+        "hardware",
+        "technology",
+        "electronics"
+      ],
+      "duration_sec": 5,
+      "description": "Macro slider shot across an illuminated circuit board for hardware and AI explainers.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.tech.coding_screen_closeup",
+      "title": "Close-up of code scrolling on a dark-mode editor",
+      "folder": "01_BRoll/broll_tech",
+      "kind": "broll",
+      "filename": "broll_tech_coding_screen_closeup.mp4",
+      "tags": [
+        "code",
+        "developer",
+        "screen",
+        "software",
+        "programming"
+      ],
+      "duration_sec": 6,
+      "description": "Shallow-focus close-up of code scrolling in a dark editor for developer tutorials.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.tech.robotic_arm_factory",
+      "title": "Industrial robotic arm welding with sparks",
+      "folder": "01_BRoll/broll_tech",
+      "kind": "broll",
+      "filename": "broll_tech_robotic_arm_factory.mp4",
+      "tags": [
+        "robot",
+        "factory",
+        "manufacturing",
+        "automation",
+        "sparks"
+      ],
+      "duration_sec": 6,
+      "description": "Industrial robotic arm welding in slow motion with falling sparks.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.tech.server_room_aisle",
+      "title": "Tracking shot down a glowing server rack aisle",
+      "folder": "01_BRoll/broll_tech",
+      "kind": "broll",
+      "filename": "broll_tech_server_room_aisle.mp4",
+      "tags": [
+        "server",
+        "datacenter",
+        "racks",
+        "cloud",
+        "tracking"
+      ],
+      "duration_sec": 6,
+      "description": "Forward tracking shot down a server room aisle with blinking rack lights.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "broll.tech.vr_headset_unboxing",
+      "title": "Hands lifting a VR headset from a clean desk",
+      "folder": "01_BRoll/broll_tech",
+      "kind": "broll",
+      "filename": "broll_tech_vr_headset_unboxing.mp4",
+      "tags": [
+        "vr",
+        "unboxing",
+        "gadget",
+        "desk",
+        "review"
+      ],
+      "duration_sec": 5,
+      "description": "Top-down hands lifting a VR headset from a clean desk setup for reviews and unboxings.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "1920x1080 or 1080x1920"
+    },
+    {
+      "id": "sfx.transition.whoosh_air_fast",
+      "title": "Fast air whoosh transition",
+      "folder": "02_SFX/transitions",
+      "kind": "sfx",
+      "filename": "whoosh_air_fast.wav",
+      "tags": [
+        "whoosh",
+        "transition",
+        "fast",
+        "air"
+      ],
+      "duration_sec": 0.6,
+      "description": "Tight air whoosh for hard cuts and caption swaps.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "transition",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.24
+    },
+    {
+      "id": "sfx.transition.swoosh_riser_short",
+      "title": "Short riser swoosh",
+      "folder": "02_SFX/transitions",
+      "kind": "sfx",
+      "filename": "swoosh_riser_short.wav",
+      "tags": [
+        "riser",
+        "swoosh",
+        "build",
+        "transition"
+      ],
+      "duration_sec": 1.2,
+      "description": "Short riser that peaks on a cut or reveal.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "transition",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 1.05
+    },
+    {
+      "id": "sfx.transition.tape_stop",
+      "title": "Tape stop transition",
+      "folder": "02_SFX/transitions",
+      "kind": "sfx",
+      "filename": "tape_stop.wav",
+      "tags": [
+        "tape stop",
+        "transition",
+        "retro",
+        "slowdown"
+      ],
+      "duration_sec": 0.8,
+      "description": "Analog tape-stop effect to drop into a new section.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "transition",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.35
+    },
+    {
+      "id": "sfx.transition.glitch_cut",
+      "title": "Digital glitch cut",
+      "folder": "02_SFX/transitions",
+      "kind": "sfx",
+      "filename": "glitch_cut.wav",
+      "tags": [
+        "glitch",
+        "digital",
+        "transition",
+        "cut"
+      ],
+      "duration_sec": 0.5,
+      "description": "Stuttered digital glitch for tech and gaming edits.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "transition",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.18
+    },
+    {
+      "id": "sfx.impact.cinematic_boom",
+      "title": "Cinematic boom impact",
+      "folder": "02_SFX/impacts",
+      "kind": "sfx",
+      "filename": "cinematic_boom.wav",
+      "tags": [
+        "boom",
+        "impact",
+        "cinematic",
+        "trailer"
+      ],
+      "duration_sec": 2,
+      "description": "Deep trailer boom with a long tail for dramatic reveals.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "impact",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.06
+    },
+    {
+      "id": "sfx.impact.deep_hit_punchy",
+      "title": "Punchy deep hit",
+      "folder": "02_SFX/impacts",
+      "kind": "sfx",
+      "filename": "deep_hit_punchy.wav",
+      "tags": [
+        "hit",
+        "impact",
+        "punchy",
+        "bass"
+      ],
+      "duration_sec": 0.9,
+      "description": "Short punchy low impact for text slams and punches.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "impact",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.03
+    },
+    {
+      "id": "sfx.impact.metal_clang_short",
+      "title": "Short metal clang",
+      "folder": "02_SFX/impacts",
+      "kind": "sfx",
+      "filename": "metal_clang_short.wav",
+      "tags": [
+        "metal",
+        "clang",
+        "impact",
+        "industrial"
+      ],
+      "duration_sec": 0.7,
+      "description": "Metallic clang for industrial and sports emphasis.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "impact",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.02
+    },
+    {
+      "id": "sfx.impact.sub_drop",
+      "title": "Sub drop impact",
+      "folder": "02_SFX/impacts",
+      "kind": "sfx",
+      "filename": "sub_drop.wav",
+      "tags": [
+        "sub",
+        "drop",
+        "bass",
+        "impact"
+      ],
+      "duration_sec": 1.5,
+      "description": "Low sub drop to punctuate hooks and logo reveals.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "impact",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.08
+    },
+    {
+      "id": "sfx.whoosh.logo_reveal_long",
+      "title": "Long logo reveal whoosh",
+      "folder": "02_SFX/whooshes",
+      "kind": "sfx",
+      "filename": "logo_reveal_long.wav",
+      "tags": [
+        "whoosh",
+        "logo",
+        "reveal",
+        "long"
+      ],
+      "duration_sec": 2.2,
+      "description": "Slow-building whoosh designed for logo and title reveals.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "whoosh",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 1.1
+    },
+    {
+      "id": "sfx.whoosh.fast_swipe_left",
+      "title": "Fast swipe left",
+      "folder": "02_SFX/whooshes",
+      "kind": "sfx",
+      "filename": "fast_swipe_left.wav",
+      "tags": [
+        "swipe",
+        "whoosh",
+        "fast",
+        "left"
+      ],
+      "duration_sec": 0.4,
+      "description": "Quick left-to-right swipe accent for swipes and page turns.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "whoosh",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.16
+    },
+    {
+      "id": "sfx.whoosh.camera_whip",
+      "title": "Camera whip whoosh",
+      "folder": "02_SFX/whooshes",
+      "kind": "sfx",
+      "filename": "camera_whip.wav",
+      "tags": [
+        "whip",
+        "whoosh",
+        "camera",
+        "pan"
+      ],
+      "duration_sec": 0.7,
+      "description": "Whip-pan whoosh for camera transitions and speed ramps.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "whoosh",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.28
+    },
+    {
+      "id": "sfx.whoosh.caption_pop_soft",
+      "title": "Soft caption pop",
+      "folder": "02_SFX/whooshes",
+      "kind": "sfx",
+      "filename": "caption_pop_soft.wav",
+      "tags": [
+        "pop",
+        "caption",
+        "whoosh",
+        "soft"
+      ],
+      "duration_sec": 0.25,
+      "description": "Gentle pop accent for kinetic caption reveals.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "whoosh",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.08
+    },
+    {
+      "id": "sfx.ui.click_tactile",
+      "title": "Tactile UI click",
+      "folder": "02_SFX/ui_clicks",
+      "kind": "sfx",
+      "filename": "click_tactile.wav",
+      "tags": [
+        "click",
+        "ui",
+        "tactile",
+        "button"
+      ],
+      "duration_sec": 0.12,
+      "description": "Crisp tactile click for UI highlights and list items.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "ui_click",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.01
+    },
+    {
+      "id": "sfx.ui.pop_bubble",
+      "title": "Bubble pop",
+      "folder": "02_SFX/ui_clicks",
+      "kind": "sfx",
+      "filename": "pop_bubble.wav",
+      "tags": [
+        "pop",
+        "bubble",
+        "ui",
+        "notification"
+      ],
+      "duration_sec": 0.18,
+      "description": "Round bubble pop for stickers, emoji and pop-up callouts.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "ui_click",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.02
+    },
+    {
+      "id": "sfx.ui.notify_chime",
+      "title": "Notification chime",
+      "folder": "02_SFX/ui_clicks",
+      "kind": "sfx",
+      "filename": "notify_chime.wav",
+      "tags": [
+        "chime",
+        "notification",
+        "ui",
+        "alert"
+      ],
+      "duration_sec": 0.6,
+      "description": "Friendly two-note chime for tips and reminders.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "ui_click",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.04
+    },
+    {
+      "id": "sfx.ui.keyboard_ding",
+      "title": "Keyboard ding",
+      "folder": "02_SFX/ui_clicks",
+      "kind": "sfx",
+      "filename": "keyboard_ding.wav",
+      "tags": [
+        "ding",
+        "keyboard",
+        "ui",
+        "type"
+      ],
+      "duration_sec": 0.3,
+      "description": "Short typewriter-style ding for text and quiz reveals.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "ui_click",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 0.02
+    },
+    {
+      "id": "sfx.ambience.city_rooftop_day",
+      "title": "City rooftop daytime ambience",
+      "folder": "02_SFX/ambience",
+      "kind": "sfx",
+      "filename": "city_rooftop_day.wav",
+      "tags": [
+        "ambience",
+        "city",
+        "rooftop",
+        "day"
+      ],
+      "duration_sec": 15,
+      "description": "Distant traffic and light wind for urban voiceover beds.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "ambience",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 7.5
+    },
+    {
+      "id": "sfx.ambience.cafe_murmur_warm",
+      "title": "Warm cafe murmur ambience",
+      "folder": "02_SFX/ambience",
+      "kind": "sfx",
+      "filename": "cafe_murmur_warm.wav",
+      "tags": [
+        "ambience",
+        "cafe",
+        "murmur",
+        "warm"
+      ],
+      "duration_sec": 15,
+      "description": "Soft cafe chatter and cups for lifestyle and podcast scenes.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "ambience",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 7.5
+    },
+    {
+      "id": "sfx.ambience.rain_on_window",
+      "title": "Rain on a window ambience",
+      "folder": "02_SFX/ambience",
+      "kind": "sfx",
+      "filename": "rain_on_window.wav",
+      "tags": [
+        "ambience",
+        "rain",
+        "window",
+        "calm"
+      ],
+      "duration_sec": 15,
+      "description": "Steady rain against glass for calm or reflective scenes.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "ambience",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 7.5
+    },
+    {
+      "id": "sfx.ambience.office_room_tone",
+      "title": "Office room tone",
+      "folder": "02_SFX/ambience",
+      "kind": "sfx",
+      "filename": "office_room_tone.wav",
+      "tags": [
+        "ambience",
+        "office",
+        "room tone",
+        "hv"
+      ],
+      "duration_sec": 12,
+      "description": "Low office HVAC and keyboard bed to smooth dialogue edits.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "ambience",
+      "resolution": "WAV 48 kHz stereo",
+      "peak_offset_sec": 6
+    },
+    {
+      "id": "music.trending.funk_pop_loop_120",
+      "title": "Funk pop loop (120 BPM)",
+      "folder": "03_Music/trending_beats",
+      "kind": "music",
+      "filename": "funk_pop_loop_120.wav",
+      "tags": [
+        "funk",
+        "pop",
+        "upbeat",
+        "loop",
+        "120 bpm"
+      ],
+      "duration_sec": 32,
+      "description": "Playful slap-bass funk pop loop for energetic social cuts.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "music",
+      "resolution": "WAV 48 kHz stereo",
+      "bpm": "120"
+    },
+    {
+      "id": "music.trending.trap_beat_140",
+      "title": "Trap beat (140 BPM)",
+      "folder": "03_Music/trending_beats",
+      "kind": "music",
+      "filename": "trap_beat_140.wav",
+      "tags": [
+        "trap",
+        "beat",
+        "hi-hat",
+        "140 bpm"
+      ],
+      "duration_sec": 30,
+      "description": "Modern trap beat with rolling hi-hats for product drops and hype edits.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "music",
+      "resolution": "WAV 48 kHz stereo",
+      "bpm": "140"
+    },
+    {
+      "id": "music.trending.house_sunset_124",
+      "title": "Sunset house groove (124 BPM)",
+      "folder": "03_Music/trending_beats",
+      "kind": "music",
+      "filename": "house_sunset_124.wav",
+      "tags": [
+        "house",
+        "groove",
+        "dance",
+        "124 bpm"
+      ],
+      "duration_sec": 32,
+      "description": "Warm four-on-the-floor house groove for travel and fashion reels.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "music",
+      "resolution": "WAV 48 kHz stereo",
+      "bpm": "124"
+    },
+    {
+      "id": "music.cinematic.inspiring_build_100",
+      "title": "Inspiring cinematic build (100 BPM)",
+      "folder": "03_Music/cinematic",
+      "kind": "music",
+      "filename": "inspiring_build_100.wav",
+      "tags": [
+        "cinematic",
+        "inspiring",
+        "build",
+        "strings",
+        "100 bpm"
+      ],
+      "duration_sec": 45,
+      "description": "Piano and strings build with a triumphant lift for story arcs.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "music",
+      "resolution": "WAV 48 kHz stereo",
+      "bpm": "100"
+    },
+    {
+      "id": "music.cinematic.tension_pulse_90",
+      "title": "Tension pulse (90 BPM)",
+      "folder": "03_Music/cinematic",
+      "kind": "music",
+      "filename": "tension_pulse_90.wav",
+      "tags": [
+        "cinematic",
+        "tension",
+        "pulse",
+        "suspense",
+        "90 bpm"
+      ],
+      "duration_sec": 40,
+      "description": "Low pulsing synth ostinato for problem statements and reveals.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "music",
+      "resolution": "WAV 48 kHz stereo",
+      "bpm": "90"
+    },
+    {
+      "id": "music.cinematic.emotional_piano_70",
+      "title": "Emotional piano (70 BPM)",
+      "folder": "03_Music/cinematic",
+      "kind": "music",
+      "filename": "emotional_piano_70.wav",
+      "tags": [
+        "cinematic",
+        "piano",
+        "emotional",
+        "reflective",
+        "70 bpm"
+      ],
+      "duration_sec": 50,
+      "description": "Sparse felt piano for heartfelt stories and testimonials.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "music",
+      "resolution": "WAV 48 kHz stereo",
+      "bpm": "70"
+    },
+    {
+      "id": "music.lofi.morning_coffee_chill_80",
+      "title": "Morning coffee lo-fi (80 BPM)",
+      "folder": "03_Music/lofi_vlog",
+      "kind": "music",
+      "filename": "morning_coffee_chill_80.wav",
+      "tags": [
+        "lofi",
+        "chill",
+        "morning",
+        "coffee",
+        "80 bpm"
+      ],
+      "duration_sec": 48,
+      "description": "Dusty Rhodes chords and soft drums for calm vlog mornings.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "music",
+      "resolution": "WAV 48 kHz stereo",
+      "bpm": "80"
+    },
+    {
+      "id": "music.lofi.rainy_study_beats_85",
+      "title": "Rainy study lo-fi (85 BPM)",
+      "folder": "03_Music/lofi_vlog",
+      "kind": "music",
+      "filename": "rainy_study_beats_85.wav",
+      "tags": [
+        "lofi",
+        "study",
+        "rain",
+        "focus",
+        "85 bpm"
+      ],
+      "duration_sec": 45,
+      "description": "Muted boom-bap loop with vinyl crackle for study and tutorials.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "music",
+      "resolution": "WAV 48 kHz stereo",
+      "bpm": "85"
+    },
+    {
+      "id": "music.lofi.sunset_drive_95",
+      "title": "Sunset drive lo-fi (95 BPM)",
+      "folder": "03_Music/lofi_vlog",
+      "kind": "music",
+      "filename": "sunset_drive_95.wav",
+      "tags": [
+        "lofi",
+        "drive",
+        "sunset",
+        "nostalgic",
+        "95 bpm"
+      ],
+      "duration_sec": 40,
+      "description": "Nostalgic guitar loop for travel montages and weekend recaps.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "audio_type": "music",
+      "resolution": "WAV 48 kHz stereo",
+      "bpm": "95"
+    },
+    {
+      "id": "mogrt.title.bold_kinetic_headline",
+      "title": "Bold kinetic headline",
+      "folder": "04_MOGRTs/titles_lower_thirds",
+      "kind": "mogrt",
+      "filename": "bold_kinetic_headline.mogrt",
+      "tags": [
+        "title",
+        "headline",
+        "kinetic",
+        "hook",
+        "bold"
+      ],
+      "duration_sec": 5,
+      "description": "Word-by-word spring headline for hooks and section openers.",
+      "source": "catalog",
+      "license": "Vizpex template metadata (bring your own .mogrt file)",
+      "text_fields": [
+        "Headline",
+        "Kicker"
+      ]
+    },
+    {
+      "id": "mogrt.title.minimal_lower_third",
+      "title": "Minimal lower third",
+      "folder": "04_MOGRTs/titles_lower_thirds",
+      "kind": "mogrt",
+      "filename": "minimal_lower_third.mogrt",
+      "tags": [
+        "lower third",
+        "name",
+        "role",
+        "minimal",
+        "interview"
+      ],
+      "duration_sec": 6,
+      "description": "Clean slide-in lower third for names, roles and locations.",
+      "source": "catalog",
+      "license": "Vizpex template metadata (bring your own .mogrt file)",
+      "text_fields": [
+        "Name",
+        "Role"
+      ]
+    },
+    {
+      "id": "mogrt.title.chapter_number_card",
+      "title": "Chapter number card",
+      "folder": "04_MOGRTs/titles_lower_thirds",
+      "kind": "mogrt",
+      "filename": "chapter_number_card.mogrt",
+      "tags": [
+        "chapter",
+        "number",
+        "card",
+        "structure",
+        "tutorial"
+      ],
+      "duration_sec": 4,
+      "description": "Numbered chapter card with a masked wipe for tutorial structure.",
+      "source": "catalog",
+      "license": "Vizpex template metadata (bring your own .mogrt file)",
+      "text_fields": [
+        "Chapter",
+        "Title"
+      ]
+    },
+    {
+      "id": "mogrt.overlay.poll_sticker",
+      "title": "Poll sticker",
+      "folder": "04_MOGRTs/social_overlays",
+      "kind": "mogrt",
+      "filename": "poll_sticker.mogrt",
+      "tags": [
+        "poll",
+        "sticker",
+        "engagement",
+        "social",
+        "overlay"
+      ],
+      "duration_sec": 6,
+      "description": "Animated two-option poll sticker for community questions.",
+      "source": "catalog",
+      "license": "Vizpex template metadata (bring your own .mogrt file)",
+      "text_fields": [
+        "Question",
+        "OptionA",
+        "OptionB"
+      ]
+    },
+    {
+      "id": "mogrt.overlay.comment_reply_card",
+      "title": "Comment reply card",
+      "folder": "04_MOGRTs/social_overlays",
+      "kind": "mogrt",
+      "filename": "comment_reply_card.mogrt",
+      "tags": [
+        "comment",
+        "reply",
+        "social",
+        "card",
+        "overlay"
+      ],
+      "duration_sec": 5,
+      "description": "Comment bubble card for reply-to-comment formats.",
+      "source": "catalog",
+      "license": "Vizpex template metadata (bring your own .mogrt file)",
+      "text_fields": [
+        "Username",
+        "Comment"
+      ]
+    },
+    {
+      "id": "mogrt.overlay.countdown_timer",
+      "title": "Countdown timer",
+      "folder": "04_MOGRTs/social_overlays",
+      "kind": "mogrt",
+      "filename": "countdown_timer.mogrt",
+      "tags": [
+        "countdown",
+        "timer",
+        "list",
+        "listicle",
+        "overlay"
+      ],
+      "duration_sec": 3,
+      "description": "Bold 3-2-1 countdown badge for list intros.",
+      "source": "catalog",
+      "license": "Vizpex template metadata (bring your own .mogrt file)",
+      "text_fields": [
+        "Label",
+        "From"
+      ]
+    },
+    {
+      "id": "mogrt.cta.subscribe_pill_pulse",
+      "title": "Subscribe pill pulse",
+      "folder": "04_MOGRTs/subscribe_ctas",
+      "kind": "mogrt",
+      "filename": "subscribe_pill_pulse.mogrt",
+      "tags": [
+        "subscribe",
+        "cta",
+        "pill",
+        "pulse",
+        "social"
+      ],
+      "duration_sec": 4,
+      "description": "Pulsing subscribe pill with handle slot for end-of-video CTAs.",
+      "source": "catalog",
+      "license": "Vizpex template metadata (bring your own .mogrt file)",
+      "text_fields": [
+        "Handle",
+        "Label"
+      ]
+    },
+    {
+      "id": "mogrt.cta.follow_save_share_bar",
+      "title": "Follow, save and share bar",
+      "folder": "04_MOGRTs/subscribe_ctas",
+      "kind": "mogrt",
+      "filename": "follow_save_share_bar.mogrt",
+      "tags": [
+        "follow",
+        "save",
+        "share",
+        "cta",
+        "icons"
+      ],
+      "duration_sec": 5,
+      "description": "Three-step follow, save and share bar with staggered icon pops.",
+      "source": "catalog",
+      "license": "Vizpex template metadata (bring your own .mogrt file)",
+      "text_fields": [
+        "Handle"
+      ]
+    },
+    {
+      "id": "mogrt.cta.link_in_bio_arrow",
+      "title": "Link in bio arrow",
+      "folder": "04_MOGRTs/subscribe_ctas",
+      "kind": "mogrt",
+      "filename": "link_in_bio_arrow.mogrt",
+      "tags": [
+        "link in bio",
+        "arrow",
+        "cta",
+        "bounce"
+      ],
+      "duration_sec": 4,
+      "description": "Bouncing hand-drawn arrow pointing to the bio link with a label pill.",
+      "source": "catalog",
+      "license": "Vizpex template metadata (bring your own .mogrt file)",
+      "text_fields": [
+        "Label",
+        "Handle"
+      ]
+    },
+    {
+      "id": "overlay.grain.35mm_fine_loop",
+      "title": "35mm fine film grain loop",
+      "folder": "05_Overlays/film_grain",
+      "kind": "overlay",
+      "filename": "35mm_fine_loop.mov",
+      "tags": [
+        "film grain",
+        "35mm",
+        "texture",
+        "loop",
+        "analog"
+      ],
+      "duration_sec": 5,
+      "description": "Fine-luma 35 mm grain plate looped for subtle analog texture.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "ProRes 422 / WebM loop"
+    },
+    {
+      "id": "overlay.grain.16mm_heavy_loop",
+      "title": "16mm heavy film grain loop",
+      "folder": "05_Overlays/film_grain",
+      "kind": "overlay",
+      "filename": "16mm_heavy_loop.mov",
+      "tags": [
+        "film grain",
+        "16mm",
+        "gritty",
+        "loop",
+        "analog"
+      ],
+      "duration_sec": 5,
+      "description": "Chunkier 16 mm grain with slight gate weave for gritty edits.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "ProRes 422 / WebM loop"
+    },
+    {
+      "id": "overlay.grain.vhs_tracking_loop",
+      "title": "VHS tracking noise loop",
+      "folder": "05_Overlays/film_grain",
+      "kind": "overlay",
+      "filename": "vhs_tracking_loop.mov",
+      "tags": [
+        "vhs",
+        "tracking",
+        "retro",
+        "glitch",
+        "loop"
+      ],
+      "duration_sec": 5,
+      "description": "VHS head-switching noise band for retro and throwback looks.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "ProRes 422 / WebM loop"
+    },
+    {
+      "id": "overlay.light.anamorphic_flare_sweep",
+      "title": "Anamorphic flare sweep",
+      "folder": "05_Overlays/light_leaks",
+      "kind": "overlay",
+      "filename": "anamorphic_flare_sweep.mov",
+      "tags": [
+        "light leak",
+        "flare",
+        "anamorphic",
+        "blue",
+        "sweep"
+      ],
+      "duration_sec": 4,
+      "description": "Horizontal blue lens flare sweeping across frame for reveals.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "ProRes 422 / WebM loop"
+    },
+    {
+      "id": "overlay.light.warm_window_leak",
+      "title": "Warm window light leak",
+      "folder": "05_Overlays/light_leaks",
+      "kind": "overlay",
+      "filename": "warm_window_leak.mov",
+      "tags": [
+        "light leak",
+        "warm",
+        "sun",
+        "window",
+        "transition"
+      ],
+      "duration_sec": 5,
+      "description": "Orange-gold organic light leak to warm transitions.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "ProRes 422 / WebM loop"
+    },
+    {
+      "id": "overlay.light.prism_rainbow_sweep",
+      "title": "Prism rainbow sweep",
+      "folder": "05_Overlays/light_leaks",
+      "kind": "overlay",
+      "filename": "prism_rainbow_sweep.mov",
+      "tags": [
+        "prism",
+        "rainbow",
+        "light leak",
+        "transition",
+        "color"
+      ],
+      "duration_sec": 3,
+      "description": "Rainbow prism refraction sweep for music and lifestyle cuts.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "ProRes 422 / WebM loop"
+    },
+    {
+      "id": "overlay.dust.mono_scratches",
+      "title": "Monochrome scratches and dust",
+      "folder": "05_Overlays/dust_scratches",
+      "kind": "overlay",
+      "filename": "mono_scratches.mov",
+      "tags": [
+        "dust",
+        "scratches",
+        "mono",
+        "archive",
+        "film"
+      ],
+      "duration_sec": 6,
+      "description": "Monochrome dust specs and running scratches for archival looks.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "ProRes 422 / WebM loop"
+    },
+    {
+      "id": "overlay.dust.paper_dust_particles",
+      "title": "Floating dust particles",
+      "folder": "05_Overlays/dust_scratches",
+      "kind": "overlay",
+      "filename": "paper_dust_particles.mov",
+      "tags": [
+        "dust",
+        "particles",
+        "floating",
+        "atmosphere",
+        "bokeh"
+      ],
+      "duration_sec": 5,
+      "description": "Slow floating dust particles in backlight for atmosphere.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "ProRes 422 / WebM loop"
+    },
+    {
+      "id": "lut.cinematic.teal_orange_mid",
+      "title": "Teal-orange mid contrast",
+      "folder": "06_LUTs/cinematic",
+      "kind": "lut",
+      "filename": "teal_orange_mid.cube",
+      "tags": [
+        "lut",
+        "teal orange",
+        "cinematic",
+        "blockbuster",
+        "contrast"
+      ],
+      "duration_sec": null,
+      "description": "Cool shadows with warm skin tones and medium contrast for interview and trailer grades.",
+      "source": "catalog",
+      "license": "CC0-1.0 (generate locally with vizpex.color.match_reference or bring your own .cube)"
+    },
+    {
+      "id": "lut.cinematic.bleach_bypass_cool",
+      "title": "Bleach bypass cool",
+      "folder": "06_LUTs/cinematic",
+      "kind": "lut",
+      "filename": "bleach_bypass_cool.cube",
+      "tags": [
+        "lut",
+        "bleach bypass",
+        "cool",
+        "gritty",
+        "desaturated"
+      ],
+      "duration_sec": null,
+      "description": "Desaturated high-contrast bleach-bypass look for thriller and documentary tones.",
+      "source": "catalog",
+      "license": "CC0-1.0 (generate locally with vizpex.color.match_reference or bring your own .cube)"
+    },
+    {
+      "id": "lut.cinematic.film_emulation_239",
+      "title": "Film print emulation",
+      "folder": "06_LUTs/cinematic",
+      "kind": "lut",
+      "filename": "film_emulation_239.cube",
+      "tags": [
+        "lut",
+        "film",
+        "emulation",
+        "soft",
+        "highlight rolloff"
+      ],
+      "duration_sec": null,
+      "description": "Soft film-print emulation with gentle highlight roll-off and rich greens.",
+      "source": "catalog",
+      "license": "CC0-1.0 (generate locally with vizpex.color.match_reference or bring your own .cube)"
+    },
+    {
+      "id": "lut.social.pop_warm_vibrant",
+      "title": "Warm vibrant pop",
+      "folder": "06_LUTs/social_pop",
+      "kind": "lut",
+      "filename": "warm_vibrant_pop.cube",
+      "tags": [
+        "lut",
+        "social",
+        "vibrant",
+        "warm",
+        "punchy"
+      ],
+      "duration_sec": null,
+      "description": "Punchy warm saturation boost tuned for short-form feeds.",
+      "source": "catalog",
+      "license": "CC0-1.0 (generate locally with vizpex.color.match_reference or bring your own .cube)"
+    },
+    {
+      "id": "lut.social.pop_clean_pastel",
+      "title": "Clean pastel pop",
+      "folder": "06_LUTs/social_pop",
+      "kind": "lut",
+      "filename": "clean_pastel_pop.cube",
+      "tags": [
+        "lut",
+        "social",
+        "pastel",
+        "bright",
+        "clean"
+      ],
+      "duration_sec": null,
+      "description": "Lifted shadows and airy pastel tones for lifestyle and beauty content.",
+      "source": "catalog",
+      "license": "CC0-1.0 (generate locally with vizpex.color.match_reference or bring your own .cube)"
+    },
+    {
+      "id": "graphic.arrow.curved_pointer_set",
+      "title": "Curved pointer arrow set",
+      "folder": "07_Graphics_Icons/arrows_annotations",
+      "kind": "graphic",
+      "filename": "curved_pointer_set.svg",
+      "tags": [
+        "arrow",
+        "pointer",
+        "annotation",
+        "callout"
+      ],
+      "duration_sec": null,
+      "description": "Three hand-drawn curved pointer arrows for callouts and tutorial annotations.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "SVG vector"
+    },
+    {
+      "id": "graphic.arrow.circle_highlight_marker",
+      "title": "Circle highlight marker",
+      "folder": "07_Graphics_Icons/arrows_annotations",
+      "kind": "graphic",
+      "filename": "circle_highlight_marker.svg",
+      "tags": [
+        "circle",
+        "highlight",
+        "marker",
+        "annotation"
+      ],
+      "duration_sec": null,
+      "description": "Rough hand-drawn circle marker to emphasize on-screen details.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "SVG vector"
+    },
+    {
+      "id": "graphic.arrow.underline_swoosh_set",
+      "title": "Underline swoosh set",
+      "folder": "07_Graphics_Icons/arrows_annotations",
+      "kind": "graphic",
+      "filename": "underline_swoosh_set.svg",
+      "tags": [
+        "underline",
+        "swoosh",
+        "emphasis",
+        "text"
+      ],
+      "duration_sec": null,
+      "description": "Bold marker underline swooshes to animate beneath key words.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "SVG vector"
+    },
+    {
+      "id": "graphic.sticker.reaction_face_pack",
+      "title": "Reaction face sticker pack",
+      "folder": "07_Graphics_Icons/emoji_stickers",
+      "kind": "graphic",
+      "filename": "reaction_face_pack.svg",
+      "tags": [
+        "emoji",
+        "sticker",
+        "reaction",
+        "faces"
+      ],
+      "duration_sec": null,
+      "description": "Six flat vector reaction faces for punchlines and listicles.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "SVG vector"
+    },
+    {
+      "id": "graphic.sticker.fire_star_burst",
+      "title": "Fire and star burst stickers",
+      "folder": "07_Graphics_Icons/emoji_stickers",
+      "kind": "graphic",
+      "filename": "fire_star_burst.svg",
+      "tags": [
+        "sticker",
+        "fire",
+        "star",
+        "burst",
+        "emphasis"
+      ],
+      "duration_sec": null,
+      "description": "Comic burst stickers for hype moments and price reveals.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "SVG vector"
+    },
+    {
+      "id": "graphic.badge.rounded_number_badges",
+      "title": "Rounded number badges",
+      "folder": "07_Graphics_Icons/shapes_badges",
+      "kind": "graphic",
+      "filename": "rounded_number_badges.svg",
+      "tags": [
+        "badge",
+        "number",
+        "list",
+        "steps"
+      ],
+      "duration_sec": null,
+      "description": "Numbered 01–05 pill badges for steps and countdown lists.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "SVG vector"
+    },
+    {
+      "id": "graphic.shape.geometric_retro_shapes",
+      "title": "Retro geometric shape pack",
+      "folder": "07_Graphics_Icons/shapes_badges",
+      "kind": "graphic",
+      "filename": "geometric_retro_shapes.svg",
+      "tags": [
+        "shapes",
+        "retro",
+        "geometric",
+        "background"
+      ],
+      "duration_sec": null,
+      "description": "Flat retro shapes for layered motion backgrounds and transitions.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "SVG vector"
+    },
+    {
+      "id": "graphic.social.like_comment_share_icons",
+      "title": "Like, comment and share icons",
+      "folder": "07_Graphics_Icons/social_ui",
+      "kind": "graphic",
+      "filename": "like_comment_share_icons.svg",
+      "tags": [
+        "icons",
+        "like",
+        "comment",
+        "share",
+        "social"
+      ],
+      "duration_sec": null,
+      "description": "Consistent line icons for engagement CTAs.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "SVG vector"
+    },
+    {
+      "id": "graphic.social.progress_bar_frames",
+      "title": "Progress bar frames",
+      "folder": "07_Graphics_Icons/social_ui",
+      "kind": "graphic",
+      "filename": "progress_bar_frames.svg",
+      "tags": [
+        "progress",
+        "bar",
+        "frames",
+        "social",
+        "ui"
+      ],
+      "duration_sec": null,
+      "description": "Segmented progress bar frames for carousels and countdowns.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file",
+      "resolution": "SVG vector"
+    },
+    {
+      "id": "texture.paper.recycled_kraft_grain",
+      "title": "Recycled kraft paper grain",
+      "folder": "08_Textures_Paper/paper_grain",
+      "kind": "texture",
+      "filename": "recycled_kraft_grain.jpg",
+      "tags": [
+        "paper",
+        "kraft",
+        "grain",
+        "texture",
+        "organic"
+      ],
+      "duration_sec": null,
+      "description": "Warm recycled kraft paper texture for collage and journal layouts.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file"
+    },
+    {
+      "id": "texture.paper.watercolor_wash",
+      "title": "Watercolor wash",
+      "folder": "08_Textures_Paper/paper_grain",
+      "kind": "texture",
+      "filename": "watercolor_wash.jpg",
+      "tags": [
+        "watercolor",
+        "wash",
+        "paint",
+        "texture",
+        "soft"
+      ],
+      "duration_sec": null,
+      "description": "Soft pastel watercolor wash for gentle backdrops.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file"
+    },
+    {
+      "id": "texture.paper.clean_canvas_fiber",
+      "title": "Clean canvas fiber",
+      "folder": "08_Textures_Paper/paper_grain",
+      "kind": "texture",
+      "filename": "clean_canvas_fiber.jpg",
+      "tags": [
+        "canvas",
+        "fiber",
+        "clean",
+        "texture",
+        "paper"
+      ],
+      "duration_sec": null,
+      "description": "Neutral fine canvas fiber for typographic overlays.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file"
+    },
+    {
+      "id": "texture.torn.white_paper_edge_png",
+      "title": "Torn white paper edge",
+      "folder": "08_Textures_Paper/torn_edges",
+      "kind": "texture",
+      "filename": "torn_white_paper_edge.png",
+      "tags": [
+        "torn",
+        "paper",
+        "edge",
+        "png",
+        "cutout"
+      ],
+      "duration_sec": null,
+      "description": "Torn white paper edge with transparency for reveal wipes.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file"
+    },
+    {
+      "id": "texture.torn.newsprint_rip_frames",
+      "title": "Newsprint rip transition frames",
+      "folder": "08_Textures_Paper/torn_edges",
+      "kind": "texture",
+      "filename": "newsprint_rip_frames.png",
+      "tags": [
+        "torn",
+        "newsprint",
+        "transition",
+        "rip",
+        "texture"
+      ],
+      "duration_sec": null,
+      "description": "Six-frame torn newsprint transition sequence.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or your own licensed file"
+    },
+    {
+      "id": "font.pack.display.archivo_black",
+      "title": "Archivo Black (display)",
+      "folder": "09_Fonts/font_packs",
+      "kind": "font",
+      "filename": "ArchivoBlack-Regular.ttf",
+      "tags": [
+        "font",
+        "display",
+        "bold",
+        "headline",
+        "sans"
+      ],
+      "duration_sec": null,
+      "description": "Heavy grotesque for bold headlines and thumbnail text.",
+      "source": "catalog",
+      "license": "SIL Open Font License (download the font file from its official source)"
+    },
+    {
+      "id": "font.pack.display.bebas_neue",
+      "title": "Bebas Neue (display)",
+      "folder": "09_Fonts/font_packs",
+      "kind": "font",
+      "filename": "BebasNeue-Regular.ttf",
+      "tags": [
+        "font",
+        "display",
+        "condensed",
+        "caps",
+        "headline"
+      ],
+      "duration_sec": null,
+      "description": "Tall condensed caps for sports and countdown titles.",
+      "source": "catalog",
+      "license": "SIL Open Font License (download the font file from its official source)"
+    },
+    {
+      "id": "font.pack.display.anton",
+      "title": "Anton (display)",
+      "folder": "09_Fonts/font_packs",
+      "kind": "font",
+      "filename": "Anton-Regular.ttf",
+      "tags": [
+        "font",
+        "display",
+        "condensed",
+        "heavy",
+        "impact"
+      ],
+      "duration_sec": null,
+      "description": "Ultra-bold condensed impact face for short-form hooks.",
+      "source": "catalog",
+      "license": "SIL Open Font License (download the font file from its official source)"
+    },
+    {
+      "id": "font.pack.body.inter_variable",
+      "title": "Inter Variable (body)",
+      "folder": "09_Fonts/font_packs",
+      "kind": "font",
+      "filename": "Inter-Variable.ttf",
+      "tags": [
+        "font",
+        "body",
+        "ui",
+        "variable",
+        "captions"
+      ],
+      "duration_sec": null,
+      "description": "Clean variable sans for captions, lower thirds and UI mockups.",
+      "source": "catalog",
+      "license": "SIL Open Font License (download the font file from its official source)"
+    },
+    {
+      "id": "font.pack.body.space_grotesk",
+      "title": "Space Grotesk (body)",
+      "folder": "09_Fonts/font_packs",
+      "kind": "font",
+      "filename": "SpaceGrotesk-Variable.ttf",
+      "tags": [
+        "font",
+        "body",
+        "tech",
+        "geometric",
+        "captions"
+      ],
+      "duration_sec": null,
+      "description": "Quirky geometric sans for tech and creator brand typography.",
+      "source": "catalog",
+      "license": "SIL Open Font License (download the font file from its official source)"
+    },
+    {
+      "id": "vfx.alpha.smoke_plume_rise",
+      "title": "Rising smoke plume (alpha)",
+      "folder": "10_Rendered_Alpha_VFX/alpha_overlays",
+      "kind": "alpha_vfx",
+      "filename": "smoke_plume_rise.mov",
+      "tags": [
+        "smoke",
+        "alpha",
+        "vfx",
+        "overlay",
+        "plume"
+      ],
+      "duration_sec": 5,
+      "description": "Slow rising smoke plume with soft alpha edges for transitions and mood.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or render locally with Remotion prores4444",
+      "resolution": "ProRes 4444 (yuva444p10le)"
+    },
+    {
+      "id": "vfx.alpha.fire_embers_drift",
+      "title": "Drifting fire embers (alpha)",
+      "folder": "10_Rendered_Alpha_VFX/alpha_overlays",
+      "kind": "alpha_vfx",
+      "filename": "fire_embers_drift.mov",
+      "tags": [
+        "embers",
+        "fire",
+        "alpha",
+        "vfx",
+        "particles"
+      ],
+      "duration_sec": 5,
+      "description": "Glowing embers drifting upward for dramatic and warm scenes.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or render locally with Remotion prores4444",
+      "resolution": "ProRes 4444 (yuva444p10le)"
+    },
+    {
+      "id": "vfx.alpha.gold_particles_glow",
+      "title": "Gold glowing particles (alpha)",
+      "folder": "10_Rendered_Alpha_VFX/alpha_overlays",
+      "kind": "alpha_vfx",
+      "filename": "gold_particles_glow.mov",
+      "tags": [
+        "particles",
+        "gold",
+        "glow",
+        "alpha",
+        "celebrate"
+      ],
+      "duration_sec": 4,
+      "description": "Floating gold bokeh particles for celebratory and premium moments.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or render locally with Remotion prores4444",
+      "resolution": "ProRes 4444 (yuva444p10le)"
+    },
+    {
+      "id": "vfx.alpha.lens_bokeh_sparkle",
+      "title": "Lens bokeh sparkle (alpha)",
+      "folder": "10_Rendered_Alpha_VFX/alpha_overlays",
+      "kind": "alpha_vfx",
+      "filename": "lens_bokeh_sparkle.mov",
+      "tags": [
+        "bokeh",
+        "sparkle",
+        "lens",
+        "alpha",
+        "highlight"
+      ],
+      "duration_sec": 4,
+      "description": "Soft bokeh sparkle highlights to layer over titles and product shots.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or render locally with Remotion prores4444",
+      "resolution": "ProRes 4444 (yuva444p10le)"
+    },
+    {
+      "id": "vfx.alpha.ink_bleed_transition",
+      "title": "Ink bleed transition (alpha)",
+      "folder": "10_Rendered_Alpha_VFX/alpha_overlays",
+      "kind": "alpha_vfx",
+      "filename": "ink_bleed_transition.mov",
+      "tags": [
+        "ink",
+        "bleed",
+        "transition",
+        "alpha",
+        "organic"
+      ],
+      "duration_sec": 2,
+      "description": "Organic ink bleed wipe to transition between scenes.",
+      "source": "catalog",
+      "license": "CC0-1.0 (suggested) or render locally with Remotion prores4444",
+      "resolution": "ProRes 4444 (yuva444p10le)"
+    },
+    {
+      "id": "fx.template.transition_pack_glitch_zoom",
+      "title": "Glitch zoom transition pack",
+      "folder": "11_Premiere_FX_Templates/fx_packs",
+      "kind": "fx_template",
+      "filename": "transition_pack_glitch_zoom.zip",
+      "tags": [
+        "fx template",
+        "transitions",
+        "glitch",
+        "zoom",
+        "pack"
+      ],
+      "duration_sec": null,
+      "description": "Host timeline preset pack with eight glitch and zoom transitions; FFmpeg fallback via vizpex.transition.apply_zoomin and apply_pixelize.",
+      "source": "catalog",
+      "license": "Vizpex template manifest (bring your own host project files)"
+    },
+    {
+      "id": "fx.template.title_animation_pack_broadcast",
+      "title": "Broadcast title animation pack",
+      "folder": "11_Premiere_FX_Templates/fx_packs",
+      "kind": "fx_template",
+      "filename": "title_animation_pack_broadcast.zip",
+      "tags": [
+        "fx template",
+        "titles",
+        "broadcast",
+        "lower third",
+        "pack"
+      ],
+      "duration_sec": null,
+      "description": "Host timeline preset pack for broadcast lower thirds and bumpers; Remotion fallback via HookAndCTACard.",
+      "source": "catalog",
+      "license": "Vizpex template manifest (bring your own host project files)"
+    }
+  ]
+}

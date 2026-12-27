@@ -1,0 +1,23 @@
+{
+  "name": "vizpex",
+  "version": "1.0.0",
+  "description": "Local-first video editing for Claude Code: 5 always-on MCP tools in front of 700+ domain tools, FFmpeg media engine, 30-folder asset library, kinetic captions, delivery presets (Reels/TikTok/Shorts, YouTube, Square, Netflix, BBC, DCMP) and the reference-clone-master v2 workflow.",
+  "author": {
+    "name": "Vizpex",
+    "url": "https://github.com/vizpex/vizpex-mcp-server"
+  },
+  "homepage": "https://github.com/vizpex/vizpex-mcp-server",
+  "repository": "https://github.com/vizpex/vizpex-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "video-editing",
+    "vizpex",
+    "ffmpeg",
+    "remotion",
+    "captions",
+    "reference-clone"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

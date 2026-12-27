@@ -1,0 +1,21 @@
+{
+  "name": "vizpex",
+  "owner": {
+    "name": "Vizpex",
+    "url": "https://github.com/vizpex/vizpex-mcp-server"
+  },
+  "metadata": {
+    "description": "Official Vizpex plugin marketplace: local-first video editing with the Vizpex MCP Server and the vizpex-editor Agent Skill.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "vizpex",
+      "source": "./",
+      "description": "Local-first video editing MCP server (5 always-on tools, 700+ domain tools) plus the vizpex-editor Agent Skill for reference-clone-master v2, captions, colour, audio and delivery QA.",
+      "version": "1.0.0",
+      "category": "media",
+      "keywords": ["video", "editing", "mcp", "ffmpeg", "remotion", "captions"]
+    }
+  ]
+}

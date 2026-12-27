@@ -1,0 +1,123 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Verify, build and publish release
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            remotion-studio/package-lock.json
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version
+
+      - name: Verify tag matches package.json version
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "v${VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${VERSION} (expected v${VERSION})."
+            exit 1
+          fi
+          echo "Releasing @vizpex/mcp-server ${VERSION} from tag ${GITHUB_REF_NAME}."
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm run test
+
+      - name: Python helper check
+        run: python scripts/check_python.py --json
+
+      - name: Install Remotion studio dependencies
+        working-directory: remotion-studio
+        run: npm ci
+
+      - name: Remotion studio typecheck
+        working-directory: remotion-studio
+        run: npx tsc --noEmit
+
+      - name: Validate workflow files
+        run: node scripts/validate-workflows.mjs
+
+      - name: Build npm package, desktop .mcpb bundle, plugin and Agent Skill
+        run: npm run build:artifacts
+
+      - name: Verify release artifacts exist
+        run: |
+          test -f dist/cli.js
+          test -f "release-artifacts/vizpex-mcp-server-${GITHUB_REF_NAME#v}.mcpb"
+          test -f "release-artifacts/vizpex-editor-plugin-${GITHUB_REF_NAME#v}.zip"
+          test -f "release-artifacts/vizpex-editor-skill-${GITHUB_REF_NAME#v}.zip"
+          test -f release-artifacts/mcpb-build-report.json
+          test -f release-artifacts/plugin-build-report.json
+          ls -lh release-artifacts
+
+      - name: Publish to npm with provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "${NODE_AUTH_TOKEN}" ]; then
+            echo "::error::Repository secret NPM_TOKEN is not configured. Add an npm automation/granular publish token (or configure npm trusted publishing for this workflow) before tagging a release."
+            exit 1
+          fi
+          npm publish --provenance --access public
+
+      - name: Create GitHub Release and attach artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" release-artifacts/*.mcpb release-artifacts/*.zip release-artifacts/*-build-report.json --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" \
+              "release-artifacts/vizpex-mcp-server-${VERSION}.mcpb" \
+              "release-artifacts/vizpex-editor-plugin-${VERSION}.zip" \
+              "release-artifacts/vizpex-editor-skill-${VERSION}.zip" \
+              release-artifacts/mcpb-build-report.json \
+              release-artifacts/plugin-build-report.json \
+              --verify-tag \
+              --title "Vizpex MCP Server ${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi

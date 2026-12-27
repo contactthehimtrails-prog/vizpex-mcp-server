@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "name": "Vizpex Editor Plug-in & Template Registry",
+  "description": "Compatibility registry for optional editor plug-ins, template packs and local renderers used by the Vizpex reference-clone-master v2 workflow. Everything listed here has a built-in local FFmpeg/Remotion fallback, so the server never requires a proprietary plug-in.",
+  "registry_filename": "premiere_plugins_registry.json",
+  "install_root": "~/VizpexAssets/11_Premiere_FX_Templates",
+  "plugins": [
+    {
+      "id": "fx.transition_pack_glitch_zoom",
+      "name": "Glitch & Zoom Transition Pack",
+      "kind": "fx_template_pack",
+      "folder": "11_Premiere_FX_Templates/fx_packs",
+      "file": "transition_pack_glitch_zoom.zip",
+      "required": false,
+      "builtin_fallback": "vizpex.transition.apply_zoomin, vizpex.transition.apply_pixelize, vizpex.media.xfade",
+      "notes": "Native timeline presets when installed; otherwise apply xfade-based transitions through the editor adapter or FFmpeg."
+    },
+    {
+      "id": "fx.title_animation_pack_broadcast",
+      "name": "Broadcast Title Animation Pack",
+      "kind": "fx_template_pack",
+      "folder": "11_Premiere_FX_Templates/fx_packs",
+      "file": "title_animation_pack_broadcast.zip",
+      "required": false,
+      "builtin_fallback": "remotion-studio HookAndCTACard, vizpex.remotion.render_composition",
+      "notes": "Native animated titles when installed; otherwise render HookAndCTACard compositions with Chromium."
+    },
+    {
+      "id": "integration.editor_bridge",
+      "name": "Vizpex Editor Bridge (HTTP + WebSocket)",
+      "kind": "bridge",
+      "endpoint_default": "http://127.0.0.1:51847",
+      "required": false,
+      "builtin_fallback": "VIZPEX_ADAPTER=local (file-backed project store)",
+      "notes": "Set VIZPEX_ADAPTER=bridge to connect a host editor that implements the EditorAdapter HTTP protocol in docs/EDITOR_BRIDGE.md."
+    },
+    {
+      "id": "integration.mogrt_registry",
+      "name": "MOGRT Template Folder",
+      "kind": "template_library",
+      "folder": "04_MOGRTs",
+      "file": "registry:assets-schema/mogrt_registry.json",
+      "required": false,
+      "builtin_fallback": "Remotion HookAndCTACard and KineticCaptions compositions",
+      "notes": "Lists the text fields expected by each starter template."
+    },
+    {
+      "id": "integration.faster_whisper",
+      "name": "Local faster-whisper transcription",
+      "kind": "local_engine",
+      "required": false,
+      "builtin_fallback": "scripts/transcribe_media.py reports TRANSCRIPTION_UNAVAILABLE with install instructions",
+      "notes": "Python package faster-whisper; runs fully offline once the model is cached."
+    },
+    {
+      "id": "integration.rembg_cutout",
+      "name": "Local rembg subject cutout",
+      "kind": "local_engine",
+      "required": false,
+      "builtin_fallback": "scripts/cutout_subject.py --mode chroma works without rembg on solid backgrounds",
+      "notes": "Python package rembg with u2net or u2netp ONNX model."
+    },
+    {
+      "id": "integration.remotion",
+      "name": "Remotion Chromium renderer",
+      "kind": "local_engine",
+      "folder": "remotion-studio",
+      "required": false,
+      "builtin_fallback": "Editor adapter timelines and FFmpeg-only exports",
+      "notes": "Used for procedural motion scenes: SpringCameraRig, KineticCaptions, LayeredSubjectScene, HookAndCTACard."
+    },
+    {
+      "id": "integration.ffmpeg_stack",
+      "name": "FFmpeg + ffprobe (required core)",
+      "kind": "local_engine",
+      "required": true,
+      "builtin_fallback": "None — FFmpeg is the core media engine",
+      "notes": "Provide binaries on PATH or via VIZPEX_FFMPEG and VIZPEX_FFPROBE."
+    }
+  ]
+}

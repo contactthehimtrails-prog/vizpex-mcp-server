@@ -1,0 +1,26 @@
+# Vizpex MCP Server — optional Python helper dependencies.
+#
+# Nothing here is required to start the MCP server: the Node server, local
+# editor adapter, registry, presets and asset folders all work with Python 3.9+
+# standard library + FFmpeg. Install these extras to unlock the full helper
+# stack. Every package runs locally; no paid APIs or cloud uploads are needed.
+#
+#   python3 -m pip install -r scripts/requirements.txt
+#
+# Check what is available:  python3 scripts/check_python.py
+#
+# mapping:
+#   faster-whisper          transcribe_media.py, deep_ref_analyze.py --transcribe
+#   Pillow                  make_diff_sheet.py, match_color.py, cutout_subject.py
+#   numpy                   motion/template math, GrabCut fallback, speech waveform
+#   opencv-python-headless  cutout_subject.py fallback engine (--method grabcut)
+#   rembg + onnxruntime     cutout_subject.py primary engine (U2-Net, local ONNX)
+#   scenedetect             deep_ref_analyze.py cut detection (FFmpeg fallback exists)
+
+faster-whisper>=1.0.0
+Pillow>=10.0.0
+numpy>=1.24.0
+opencv-python-headless>=4.8.0
+rembg>=2.0.50
+onnxruntime>=1.17.0
+scenedetect>=0.6.4

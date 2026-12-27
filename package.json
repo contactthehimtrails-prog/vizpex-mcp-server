@@ -1,0 +1,105 @@
+{
+  "name": "@vizpex/mcp-server",
+  "version": "1.0.0",
+  "description": "Vizpex MCP Server — a local-first, vendor-neutral video editing MCP server with a meta-tool gateway, 700+ normalized tools, FFmpeg media engine, 30-folder asset library, reference-clone-master v2 workflow and broadcast/social compliance presets.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "vizpex-mcp": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./registry": {
+      "types": "./dist/registry/index.d.ts",
+      "import": "./dist/registry/index.js"
+    },
+    "./adapter": {
+      "types": "./dist/adapter/index.d.ts",
+      "import": "./dist/adapter/index.js"
+    }
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "scripts/*.py",
+    "scripts/*.mjs",
+    "scripts/requirements.txt",
+    "remotion-studio/src/**/*",
+    "remotion-studio/scripts/**/*",
+    "remotion-studio/package.json",
+    "remotion-studio/tsconfig.json",
+    "remotion-studio/remotion.config.ts",
+    "remotion-studio/README.md",
+    "skills/**/*",
+    ".claude-plugin/**/*",
+    "docs/**/*",
+    "assets-schema/**/*",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "vizpex",
+    "video-editing",
+    "ffmpeg",
+    "remotion",
+    "faster-whisper",
+    "timeline",
+    "captions",
+    "asset-library"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts stdio",
+    "start": "node dist/cli.js stdio",
+    "start:http": "node dist/cli.js http",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "verify:python": "python3 scripts/check_python.py",
+    "build:mcpb": "node scripts/build-mcpb.mjs",
+    "build:plugin": "node scripts/build-plugin-artifacts.mjs",
+    "build:artifacts": "npm run build && npm run build:mcpb && npm run build:plugin",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "dotenv": "^16.4.7",
+    "express": "^5.3.0",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "@types/adm-zip": "^0.5.7",
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.19.43",
+    "@types/ws": "^8.18.2",
+    "adm-zip": "^0.5.16",
+    "eslint": "^9.39.5",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^3.2.4",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+remotion-studio/node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build output
+dist/
+coverage/
+*.tsbuildinfo
+release-artifacts/
+.mcpb-staging/
+*.mcpb
+*.tgz
+
+# Secrets and local state
+.env
+.env.*
+!.env.example
+.vizpex-state/
+*.key
+*.pem
+
+# Rendered media and local asset libraries
+out/
+renders/
+assets/
+VizpexAssets/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+!remotion-studio/public/**/*.mp3
+!tests/fixtures/**/*.wav
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+!.vscode/extensions.json

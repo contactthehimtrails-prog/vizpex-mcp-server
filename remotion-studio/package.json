@@ -1,0 +1,27 @@
+{
+  "name": "@vizpex/remotion-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vizpex local Remotion studio: SpringCameraRig, KineticCaptions, LayeredSubjectScene and HookAndCTACard compositions for reference-clone and short-form motion graphics.",
+  "license": "MIT",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "compositions": "remotion compositions src/index.ts",
+    "render": "node scripts/render.mjs",
+    "still": "node scripts/render.mjs --still",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "~5.9.3"
+  }
+}
