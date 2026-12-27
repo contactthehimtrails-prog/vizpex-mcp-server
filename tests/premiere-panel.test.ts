@@ -16,6 +16,13 @@ function panel(cep?: { evalScript: (script: string, callback: (result: string) =
 }
 
 describe('Premiere panel host check', () => {
+  it('declares the intended CEP manifest and visible panel', () => {
+    const manifest = readFileSync(new URL('../premiere-panel/CSXS/manifest.xml', import.meta.url), 'utf8');
+    expect(manifest).toContain('<ExtensionManifest Version="7.0"');
+    expect(manifest).toContain('<RequiredRuntime Name="CSXS" Version="9.0"');
+    expect(manifest).toContain('<AutoVisible>true</AutoVisible>');
+  });
+
   it('reports unavailable outside the host, without claiming a bridge connection', () => {
     const ui = panel();
     ui.check.click();
