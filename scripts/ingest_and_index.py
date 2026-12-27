@@ -323,6 +323,12 @@ def ingest(
 
     manifest_path = root_path / "assets_manifest.json"
     existing = read_json_file(str(manifest_path))
+    if isinstance(existing, dict) and existing.get("library") == "reel-studio-import":
+        raise ScriptError(
+            "INCOMPATIBLE_ASSET_LAYOUT",
+            "This root uses an imported Reel Studio inventory, not the 30-folder Vizpex layout. "
+            "The inventory was not changed; use a separate Vizpex asset root for ingest.",
+        )
     previous_entries: Dict[str, Dict[str, Any]] = {}
     if isinstance(existing, dict) and isinstance(existing.get("entries"), list):
         for item in existing["entries"]:

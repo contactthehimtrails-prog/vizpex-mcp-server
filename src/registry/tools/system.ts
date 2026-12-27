@@ -7,6 +7,8 @@ import { obj, s } from '../json-schema.js';
 import type { ToolDefinition } from '../types.js';
 import { applyAndReadback, appliedResponse } from '../tool-helpers.js';
 import { VizpexError } from '../../util/result.js';
+import { runProcess } from '../../media/process.js';
+import { scriptPath } from '../../paths.js';
 
 const frameRateArgs = {
   fps: s.str('Frame rate as a number or rational string (23.976, "24000/1001", 25, 29.97, 30, 50, 59.94, 60).', { default: '30' }),
@@ -14,6 +16,51 @@ const frameRateArgs = {
 };
 
 export const systemTools: ToolDefinition[] = [
+  tool('vizpex.system.inspect_premiere_sequence', {
+    title: 'Inspect active Premiere sequence',
+    summary: 'Read one bounded page of the active Premiere sequence through the separately installed Premiere MCP connector. This does not enable Vizpex editing.',
+    profile: 'readonly',
+    side_effect: 'none',
+    tags: ['premiere', 'sequence', 'read-only', 'connector'],
+    input_schema: obj({
+      clip_offset: s.int('Zero-based clip page offset. For pages after the first, pass the sequence ID returned by the first page.', { min: 0, max: 999999999, default: 0 }),
+      expected_sequence_id: s.str('Sequence ID from the first page; required when clip_offset is greater than zero.', { minLength: 1, maxLength: 512 }),
+    }),
+    handler: async (args) => {
+      const offset = args.clip_offset ?? 0;
+      if (offset > 0 && !args.expected_sequence_id) {
+        throw new VizpexError('SEQUENCE_ID_REQUIRED', 'Provide expected_sequence_id from the first page before requesting another page.');
+      }
+      try {
+        const command = [scriptPath('premiere-sequence.mjs'), '--offset', String(offset)];
+        if (args.expected_sequence_id) command.push('--sequence-id', args.expected_sequence_id);
+        const output = await runProcess(process.execPath, command, {
+          timeoutMs: 25000,
+          maxBufferBytes: 100000,
+        });
+        const result: unknown = JSON.parse(output.stdout);
+        if (!result || typeof result !== 'object' || Array.isArray(result)) throw new Error('Invalid result');
+        const record = result as Record<string, unknown>;
+        const sequence = record.sequence as Record<string, unknown> | null;
+        const pagination = sequence?.pagination as Record<string, unknown> | null;
+        if (record.ok !== true || record.scope !== 'premiere-read-only-sequence-page' ||
+            record.editing_bridge !== false || !sequence || typeof sequence !== 'object' ||
+            !pagination || typeof pagination !== 'object' || typeof pagination.truncated !== 'boolean') {
+          throw new Error('Invalid inspection receipt');
+        }
+        return {
+          ok: true,
+          scope: 'premiere-read-only-sequence-page',
+          editing_bridge: false,
+          warning: 'Read-only bounded page, not a Vizpex editing bridge or a complete edit snapshot.',
+          sequence: record.sequence,
+        };
+      } catch {
+        throw new VizpexError('PREMIERE_INSPECTION_FAILED', 'The installed Premiere connector could not return a bounded read-only sequence page.');
+      }
+    },
+  }),
+
   tool('vizpex.system.info', {
     title: 'Server info',
     summary: 'Report server version, active capability profile, adapter mode, feature flags and registry size.',

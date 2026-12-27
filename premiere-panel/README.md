@@ -12,6 +12,13 @@ may incur charges. Keys are held in memory for the panel session and sent to the
 local helper through stdin; Vizpex does not intentionally save them. This chat
 cannot invoke tools or edit Premiere. Codex and OpenCode are not integrated.
 
+The **Inspect active sequence** button reads one bounded page through the
+separately installed `premiere-pro-mcp` connector. It displays whether the
+page is partial; it does not connect Vizpex editing. The registry tool
+`vizpex.system.inspect_premiere_sequence` can request subsequent pages using
+`clip_offset` and the first page's `expected_sequence_id`. Pages do not form
+an atomic timeline snapshot if the project changes between requests.
+
 The manifest targets Premiere Pro 25 and newer. Compatibility with individual
 Premiere 25, 26 and 27 builds has not been verified. An actual file-based
 bridge and editor adapter integration are still required before

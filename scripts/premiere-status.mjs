@@ -3,6 +3,7 @@
 // This is not an editor adapter and cannot execute arbitrary tools or scripts.
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { isVerifiedReadOnlyConnection } from './premiere-status-validation.mjs';
 
 const timeoutMs = 20_000;
 const client = new Client({ name: 'vizpex-premiere-check', version: '1.0.0' });
@@ -44,8 +45,7 @@ try {
     if (item) { try { data = JSON.parse(item.text); } catch { /* malformed response */ } }
   }
   // Accept only the documented, privacy-safe first-run result.
-  const nested = data?.data ?? data;
-  if (!nested || nested.schemaVersion !== 'premiere-pro-mcp.first-run.v1' || nested.overall !== 'ready') {
+  if (!isVerifiedReadOnlyConnection(data)) {
     throw new Error('Premiere connector did not return a verified ready result.');
   }
   process.stdout.write(JSON.stringify({ ok: true, connector: 'installed-premiere-mcp', scope: 'read-only-first-run', editing_bridge: false }));

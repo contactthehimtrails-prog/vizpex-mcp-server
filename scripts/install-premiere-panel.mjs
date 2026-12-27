@@ -65,6 +65,7 @@ async function main() {
   }
   const helper = join(root, 'scripts', 'panel-chat.mjs');
   const statusHelper = join(root, 'scripts', 'premiere-status.mjs');
+  const sequenceHelper = join(root, 'scripts', 'premiere-sequence.mjs');
   let connectorDirectory = null;
   try {
     const locator = process.platform === 'win32' ? 'where.exe' : '/usr/bin/which';
@@ -76,7 +77,7 @@ async function main() {
     process.exitCode = 1;
   } else {
     await writeFile(join(destination, 'panel-config.js'),
-      `window.VIZPEX_PANEL_CONFIG = ${JSON.stringify({ node: process.execPath, helper, statusHelper, connectorDirectory })};\n`, { mode: 0o600 });
+      `window.VIZPEX_PANEL_CONFIG = ${JSON.stringify({ node: process.execPath, helper, statusHelper, sequenceHelper, connectorDirectory })};\n`, { mode: 0o600 });
   }
   if (process.argv.includes('--skip-debug')) {
     console.log('CEP debug setting unchanged (--skip-debug).');

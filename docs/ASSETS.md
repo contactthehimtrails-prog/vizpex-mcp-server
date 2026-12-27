@@ -209,3 +209,19 @@ Neither registry is required for editing: Remotion compositions and FFmpeg xfade
 | `VIZPEX_FFMPEG` / `VIZPEX_FFPROBE` | `ffmpeg` / `ffprobe` | Used by ingest and fetch scripts. |
 | `VIZPEX_PYTHON` | `python3` | Interpreter used when MCP tools run helper scripts. |
 | `PEXELS_API_KEY`, `PIXABAY_API_KEY`, `FREESOUND_API_KEY`, `UNSPLASH_ACCESS_KEY` | unset | Enable optional providers only. |
+
+## Import an existing Reel Studio inventory
+
+An existing Reel Studio manifest can be indexed without copying or moving its
+media:
+
+```sh
+python3 scripts/import_reel_manifest.py --root /path/to/workspace --source /path/to/workspace/assets/manifest.json
+```
+
+The command creates `/path/to/workspace/assets_manifest.json` only if it does
+not already exist. It checks path containment and hashes supported files; it
+skips unsupported categories. Set `VIZPEX_ASSET_ROOT` to the workspace root to
+search the generated inventory. Durations, codec and alpha information are
+unprobed; the index does not establish licensing or successful timeline
+placement. The regular 30-folder ingest refuses to overwrite this inventory.

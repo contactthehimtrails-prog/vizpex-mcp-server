@@ -153,7 +153,8 @@ export interface AssetEntry {
   width: number | null;
   height: number | null;
   fps: number | null;
-  has_alpha: boolean;
+  /** Null means alpha-channel metadata has not been probed. */
+  has_alpha: boolean | null;
   audio: AssetAudioMetadata | null;
   tags: string[];
   catalog_id: string | null;
@@ -319,7 +320,7 @@ export function validateManifest(input: unknown): ValidationResult<AssetManifest
     if (!isNullableNumber(raw.width)) errors.push(`${prefix}.width must be a number or null.`);
     if (!isNullableNumber(raw.height)) errors.push(`${prefix}.height must be a number or null.`);
     if (!isNullableNumber(raw.fps)) errors.push(`${prefix}.fps must be a number or null.`);
-    if (typeof raw.has_alpha !== 'boolean') errors.push(`${prefix}.has_alpha must be a boolean.`);
+    if (raw.has_alpha !== null && typeof raw.has_alpha !== 'boolean') errors.push(`${prefix}.has_alpha must be a boolean or null.`);
     if (!isStringArray(raw.tags)) errors.push(`${prefix}.tags must be an array of strings.`);
     if (raw.catalog_id !== null && typeof raw.catalog_id !== 'string') errors.push(`${prefix}.catalog_id must be a string or null.`);
     if (typeof raw.source !== 'string') errors.push(`${prefix}.source must be a string.`);

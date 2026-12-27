@@ -1,4 +1,4 @@
-import { readFile, writeFile, unlink, symlink } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, unlink, symlink } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { AssetLibrary } from '../src/assets/manifest.js';
@@ -24,6 +24,47 @@ function impulseWav(): Buffer {
 }
 
 describe('Asset pipeline with real local media', () => {
+  it('imports a legacy asset inventory without copying media or overwriting an index', async () => {
+    const root = await makeTempDir('vizpex-reel-import-');
+    dirs.push(root);
+    await mkdir(join(root, 'assets', 'icons'), { recursive: true });
+    const asset = join(root, 'assets', 'icons', 'arrow.svg');
+    await writeFile(asset, '<svg/>');
+    const source = join(root, 'legacy.json');
+    await writeFile(source, JSON.stringify([
+      { id: 'arrow', category: 'icons', path: 'assets/icons/arrow.svg', tags: ['arrow'] },
+      { id: 'model', category: 'models3d', path: 'assets/models/model.glb' },
+    ]));
+    const command = [resolve('scripts/import_reel_manifest.py'), '--root', root, '--source', source];
+    const result = await runCommand(pythonBinary(), command);
+    expect(result.code, result.stderr).toBe(0);
+    expect(JSON.parse(result.stdout)).toMatchObject({ indexed: 1, skipped: { unsupported_category: 1 } });
+    const manifest = JSON.parse(await readFile(join(root, 'assets_manifest.json'), 'utf8'));
+    expect(validateManifest(manifest).valid).toBe(true);
+    expect(manifest.entries[0].has_alpha).toBeNull();
+    const library = await AssetLibrary.load({ assetRoot: root });
+    expect(library.search({ query: 'arrow' }).total).toBe(1);
+    expect(await readFile(asset, 'utf8')).toBe('<svg/>');
+    const repeat = await runCommand(pythonBinary(), command);
+    expect(repeat.code).not.toBe(0);
+    expect(await readFile(join(root, 'assets_manifest.json'), 'utf8')).toContain('"arrow"');
+    const beforeIngest = await readFile(join(root, 'assets_manifest.json'), 'utf8');
+    const ingest = await runCommand(pythonBinary(), [resolve('scripts/ingest_and_index.py'), '--root', root, '--no-probe', '--no-peak-detect', '--json']);
+    expect(ingest.code).not.toBe(0);
+    expect(ingest.stdout + ingest.stderr).toContain('INCOMPATIBLE_ASSET_LAYOUT');
+    expect(await readFile(join(root, 'assets_manifest.json'), 'utf8')).toBe(beforeIngest);
+  });
+
+  it('rejects traversal in a legacy inventory before creating an index', async () => {
+    const root = await makeTempDir('vizpex-reel-traversal-');
+    dirs.push(root);
+    const source = join(root, 'legacy.json');
+    await writeFile(source, JSON.stringify([{ id: 'bad', category: 'icons', path: '../outside.svg' }]));
+    const result = await runCommand(pythonBinary(), [resolve('scripts/import_reel_manifest.py'), '--root', root, '--source', source]);
+    expect(result.code).not.toBe(0);
+    await expect(readFile(join(root, 'assets_manifest.json'))).rejects.toThrow();
+  });
+
   it('scaffolds, indexes, probes and searches an actual SFX and video', async (context) => {
     if (!(await hasFfmpeg())) context.skip();
     const root = await makeTempDir('vizpex-asset-e2e-');
