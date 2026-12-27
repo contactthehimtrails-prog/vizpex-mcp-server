@@ -35,6 +35,7 @@
     "remotion-studio/tsconfig.json",
     "remotion-studio/remotion.config.ts",
     "remotion-studio/README.md",
+    "premiere-panel/**/*",
     "skills/**/*",
     ".claude-plugin/**/*",
     "docs/**/*",
@@ -79,6 +80,7 @@
     "build:mcpb": "node scripts/build-mcpb.mjs",
     "build:plugin": "node scripts/build-plugin-artifacts.mjs",
     "build:artifacts": "npm run build && npm run build:mcpb && npm run build:plugin",
+    "install:premiere-panel": "node scripts/install-premiere-panel.mjs",
     "prepack": "npm run build"
   },
   "dependencies": {

@@ -149,6 +149,7 @@ function main() {
 
   // 2. Server payload.
   copyTree('dist');
+  copyTree('premiere-panel');
   copyFileToServer('package.json');
   copyFileToServer('package-lock.json');
   copyFileToServer('README.md');
