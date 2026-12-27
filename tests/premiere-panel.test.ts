@@ -4,14 +4,18 @@ import { describe, expect, it } from 'vitest';
 
 const source = readFileSync(new URL('../premiere-panel/panel.js', import.meta.url), 'utf8');
 
-function panel(cep?: { evalScript: (script: string, callback: (result: string) => void) => void }) {
+function panel(
+  cep?: { evalScript: (script: string, callback: (result: string) => void) => void },
+  XMLHttpRequest?: new () => unknown,
+) {
   const elements = Object.fromEntries(
-    ['check', 'host-status', 'project-status', 'sequence-status', 'detail'].map((id) => [
+      ['check', 'host-status', 'project-status', 'sequence-status', 'server-status', 'bridge-status', 'detail'].map((id) => [
       id,
       { textContent: '', className: '', disabled: false, click: () => {}, addEventListener(_name: string, callback: () => void) { this.click = callback; } },
     ]),
   );
-  runInNewContext(source, { document: { getElementById: (id: string) => elements[id] }, window: { __adobe_cep__: cep } });
+  elements['bridge-status'].textContent = 'Not implemented';
+  runInNewContext(source, { document: { getElementById: (id: string) => elements[id] }, window: { __adobe_cep__: cep }, XMLHttpRequest });
   return elements;
 }
 
@@ -27,6 +31,8 @@ describe('Premiere panel host check', () => {
     const ui = panel();
     ui.check.click();
     expect(ui['host-status'].textContent).toBe('Unavailable');
+    expect(ui.detail.textContent).toContain('Open this panel inside Premiere Pro');
+    expect(ui['server-status'].textContent).toBe('Not reachable');
     expect(ui.detail.textContent).toContain('not yet implemented');
   });
 
@@ -39,7 +45,7 @@ describe('Premiere panel host check', () => {
     expect(ui['host-status'].textContent).toBe('Connected');
     expect(ui['project-status'].textContent).toBe('Open');
     expect(ui['sequence-status'].textContent).toBe('Open');
-    expect(ui.detail.textContent).toContain('not connected yet');
+    expect(ui.detail.textContent).toContain('read-only check');
   });
 
   it('fails closed on invalid host output', () => {
@@ -48,5 +54,33 @@ describe('Premiere panel host check', () => {
     expect(ui['host-status'].textContent).toBe('Check failed');
     expect(ui['project-status'].textContent).toBe('Unknown');
     expect(ui.check.disabled).toBe(false);
+  });
+
+  it('distinguishes a responding HTTP server from an editor bridge', () => {
+    class Response {
+      status = 200;
+      responseText = JSON.stringify({ ok: true, name: '@vizpex/mcp-server' });
+      timeout = 0;
+      onload = () => {};
+      open() {}
+      send() { this.onload(); }
+    }
+    const ui = panel(undefined, Response);
+    expect(ui['server-status'].textContent).toBe('Responding (not a bridge)');
+    expect(ui['bridge-status'].textContent).toBe('Not implemented');
+  });
+
+  it('does not treat an unrelated HTTP server as Vizpex', () => {
+    class Response {
+      status = 200;
+      responseText = JSON.stringify({ ok: true, name: 'unrelated-server' });
+      timeout = 0;
+      onload = () => {};
+      open() {}
+      send() { this.onload(); }
+    }
+    const ui = panel(undefined, Response);
+    expect(ui['server-status'].textContent).toBe('Not verified');
+    expect(ui['bridge-status'].textContent).toBe('Not implemented');
   });
 });

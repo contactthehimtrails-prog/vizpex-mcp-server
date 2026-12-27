@@ -13,7 +13,13 @@
   <DispatchInfoList>
     <Extension Id="com.vizpex.mcp.panel">
       <DispatchInfo Host="PPRO">
-        <Resources><MainPath>./index.html</MainPath></Resources>
+        <Resources>
+          <MainPath>./index.html</MainPath>
+          <CEFCommandLine>
+            <Parameter>--enable-nodejs</Parameter>
+            <Parameter>--mixed-context</Parameter>
+          </CEFCommandLine>
+        </Resources>
         <Lifecycle><AutoVisible>true</AutoVisible></Lifecycle>
         <UI>
           <Type>Panel</Type>

@@ -773,6 +773,9 @@ describe('VizpexGateway — uncertain outcomes and recovery', () => {
 
     const verify = await gateway.verifyConnection();
     expect(verify.ok).toBe(true);
+    expect(verify.ready).toBe(false);
+    expect(verify.editor.simulated).toBe(true);
+    expect(verify.warnings.join(' ')).toContain('not a connection to Premiere Pro');
     expect(verify.server).toMatchObject({ name: '@vizpex/mcp-server', profile: 'editor', adapter: 'local' });
     expect(verify.editor).toMatchObject({ connected: true, backend: `local-file:${join(dir, 'project.json')}`, revision: 2 });
     expect(verify.always_on_tools).toBeUndefined();

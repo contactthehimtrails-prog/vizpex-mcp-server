@@ -15,6 +15,8 @@ export interface VerifyConnectionResult {
   };
   editor: {
     connected: boolean;
+    /** Whether the adapter is a simulated local project store, not a live editor. */
+    simulated: boolean;
     backend: string;
     project_id: string | null;
     project_name: string | null;
@@ -83,6 +85,11 @@ export async function verifyConnection(
   }
 
   const editorOk = health.ok && graphResult.ok;
+  const simulated = adapter.kind === 'local';
+  if (simulated) {
+    warnings.push('The local adapter is a simulated file-backed project, not a connection to Premiere Pro or another live editor.');
+    next.push('Connect a verified editor bridge before attempting to edit a real Premiere project.');
+  }
   if (!graphResult.ok) {
     warnings.push(`Editor adapter could not return a project graph: ${graphResult.error instanceof Error ? graphResult.error.message : String(graphResult.error)}`);
   }
@@ -106,7 +113,7 @@ export async function verifyConnection(
   const graph = graphResult.ok ? graphResult.graph : null;
   return {
     ok: editorOk,
-    ready: editorOk && ffmpeg.ok,
+    ready: editorOk && ffmpeg.ok && !simulated,
     server: {
       name: '@vizpex/mcp-server',
       version: config.version,
@@ -116,6 +123,7 @@ export async function verifyConnection(
     },
     editor: {
       connected: editorOk,
+      simulated,
       backend: health.backend ?? config.adapter,
       project_id: graph?.project_id ?? null,
       project_name: graph?.name ?? null,
