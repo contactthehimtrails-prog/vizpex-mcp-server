@@ -32,7 +32,7 @@ describe('Premiere panel host check', () => {
     ui.check.click();
     expect(ui['host-status'].textContent).toBe('Unavailable');
     expect(ui.detail.textContent).toContain('Open this panel inside Premiere Pro');
-    expect(ui['server-status'].textContent).toBe('Not reachable');
+    expect(ui['bridge-status'].textContent).toBe('Not implemented');
     expect(ui.detail.textContent).toContain('not yet implemented');
   });
 
@@ -56,31 +56,13 @@ describe('Premiere panel host check', () => {
     expect(ui.check.disabled).toBe(false);
   });
 
-  it('distinguishes a responding HTTP server from an editor bridge', () => {
-    class Response {
-      status = 200;
-      responseText = JSON.stringify({ ok: true, name: '@vizpex/mcp-server' });
-      timeout = 0;
-      onload = () => {};
-      open() {}
-      send() { this.onload(); }
+  it('does not contact localhost or claim an editor bridge', () => {
+    class ForbiddenRequest {
+      constructor() { throw new Error('Unexpected network request'); }
     }
-    const ui = panel(undefined, Response);
-    expect(ui['server-status'].textContent).toBe('Responding (not a bridge)');
+    const ui = panel(undefined, ForbiddenRequest);
+    ui.check.click();
     expect(ui['bridge-status'].textContent).toBe('Not implemented');
-  });
-
-  it('does not treat an unrelated HTTP server as Vizpex', () => {
-    class Response {
-      status = 200;
-      responseText = JSON.stringify({ ok: true, name: 'unrelated-server' });
-      timeout = 0;
-      onload = () => {};
-      open() {}
-      send() { this.onload(); }
-    }
-    const ui = panel(undefined, Response);
-    expect(ui['server-status'].textContent).toBe('Not verified');
-    expect(ui['bridge-status'].textContent).toBe('Not implemented');
+    expect(source).not.toMatch(/127\.0\.0\.1|localhost/);
   });
 });

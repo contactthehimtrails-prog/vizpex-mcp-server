@@ -1,8 +1,8 @@
 # Vizpex MCP Premiere panel — work in progress
 
-This CEP panel is a read-only Premiere host-connection diagnostic. It checks
-the Premiere host and the Vizpex MCP server (`GET http://127.0.0.1:8787/health`)
-and shows each status. It does **not** implement the editor bridge, provide
+This CEP panel is a read-only Premiere host-connection diagnostic. It does not
+use a localhost page or a localhost health endpoint. It does **not** implement
+the editor bridge, provide
 editing operations, or export video.
 
 The manifest targets Premiere Pro 25 and newer. Compatibility with individual
